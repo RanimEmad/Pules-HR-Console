@@ -1,0 +1,20 @@
+/* ===== script block 9: settings-page-functionality ===== */
+(function(){
+ const $=id=>document.getElementById(id);
+ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}};
+ const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}};
+ const feedback=(type,message,title)=>{if(window.showAppFeedback)window.showAppFeedback(type,message,title);else if(type==='error')alert(message)};
+ const account=read('verdantAccountSettingsV1',{name:'',email:'',role:'HR Manager',language:'en'});
+ $('setting-display-name').value=account.name||'';$('setting-work-email').value=account.email||'';$('setting-role').value=account.role||'HR Manager';$('setting-language').value=account.language||'en';
+ const notify=read('verdantNotificationPrefsV1',{attendance:true,leave:true,projects:true});$('setting-notify-attendance').checked=notify.attendance!==false;$('setting-notify-leave').checked=notify.leave!==false;$('setting-notify-projects').checked=notify.projects!==false;
+ const schedule=read('verdantWorkScheduleV1',{start:'09:00',end:'17:00',breakMinutes:60,lateGrace:10});$('setting-work-start').value=schedule.start||'09:00';$('setting-work-end').value=schedule.end||'17:00';$('setting-work-break-minutes').value=schedule.breakMinutes??60;$('setting-late-grace').value=schedule.lateGrace??10;
+ const prefs=read('verdantWorkspacePrefsV1',{dark:false,compact:false});$('setting-dark-mode').checked=!!prefs.dark;$('setting-compact-tables').checked=!!prefs.compact;
+ document.body.classList.toggle('compact-tables',!!prefs.compact);
+ $('save-account-settings').addEventListener('click',()=>{const name=$('setting-display-name').value.trim(),email=$('setting-work-email').value.trim();if(email&&!/^\S+@\S+\.\S+$/.test(email)){feedback('error','Enter a valid work email address.','Check your email');$('setting-work-email').focus();return}const value={name,email,role:$('setting-role').value,language:$('setting-language').value};if(!write('verdantAccountSettingsV1',value)){feedback('error','Your browser could not save these settings. Check available storage.');return}feedback('success','Your profile preferences have been saved.','Profile saved')});
+ $('save-notification-settings').addEventListener('click',()=>{const value={attendance:$('setting-notify-attendance').checked,leave:$('setting-notify-leave').checked,projects:$('setting-notify-projects').checked};if(!write('verdantNotificationPrefsV1',value)){feedback('error','Your browser could not save notification preferences.');return}feedback('success','Your notification preferences have been saved.','Notifications saved')});
+ $('save-work-settings').addEventListener('click',()=>{const start=$('setting-work-start').value,end=$('setting-work-end').value,breakMinutes=Number($('setting-work-break-minutes').value),lateGrace=Number($('setting-late-grace').value);if(!start||!end||start>=end||breakMinutes<0||breakMinutes>240||lateGrace<0||lateGrace>120){feedback('error','Check the work hours and numeric limits, then try again.','Invalid schedule');return}const value={start,end,breakMinutes,lateGrace};if(!write('verdantWorkScheduleV1',value)){feedback('error','Your browser could not save the work schedule.');return}feedback('success','Your default work schedule has been saved. Existing attendance records are not changed automatically.','Schedule saved')});
+ $('save-workspace-settings').addEventListener('click',()=>{const value={dark:$('setting-dark-mode').checked,compact:$('setting-compact-tables').checked};if(!write('verdantWorkspacePrefsV1',value)){feedback('error','Your browser could not save workspace preferences.');return}document.body.classList.toggle('compact-tables',value.compact);document.body.classList.toggle('dark-mode',value.dark);document.documentElement.classList.toggle('dark-mode',value.dark);try{localStorage.setItem('pulse-theme',value.dark?'dark':'light')}catch(e){}feedback('success','Your workspace preferences have been saved.','Preferences saved')});
+})();
+
+;
+
