@@ -1,0 +1,285 @@
+/* @file 18-sidebar-art-and-documents-fixes.css
+   Contents:
+   - rail-art-fix: floral artwork never covers the menu; the flower keeps its true proportions on every s
+   - docs-compact-fix: Documents page sized for a laptop; the four summary boxes are clickable filters
+*/
+/* block 2 [id="rail-art-fix"] */
+/* ===== rail-art-fix: floral artwork never covers the menu; the flower keeps its true proportions on every screen ===== */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) .shell > aside.sidebar .sidebar-botanical{
+  overflow:hidden !important; opacity:1 !important; -webkit-mask-image:none !important; mask-image:none !important;
+}
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) .shell > aside.sidebar .sidebar-botanical img.botanical-bottom{
+  display:block !important; position:absolute !important; left:0 !important; right:auto !important; top:auto !important; bottom:0 !important;
+  width:100% !important; max-width:100% !important; height:var(--art-bottom-h, auto) !important; max-height:none !important;
+  object-fit:contain !important; object-position:center bottom !important;
+  -webkit-mask-image:none !important; mask-image:none !important;
+}
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) .shell > aside.sidebar .sidebar-botanical img.botanical-top{
+  display:block !important; position:absolute !important; left:0 !important; right:auto !important; top:auto !important;
+  bottom:calc(var(--gap-bottom, 300px) + var(--nh, 42px) + 37px + 6px) !important;
+  width:100% !important; max-width:100% !important; height:var(--art-top-h, auto) !important; max-height:none !important;
+  object-fit:contain !important; object-position:center bottom !important; opacity:.85 !important;
+  -webkit-mask-image:none !important; mask-image:none !important;
+}
+/* no room between the menu and the avatar -> leaves/ribbon are hidden instead of covering the menu */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) .shell > aside.sidebar[data-art-top="off"] .sidebar-botanical img.botanical-top{
+  display:none !important;
+}
+/* short laptop screens: slimmer menu rows so the flower gets real room under Settings / Logout */
+@media (min-width:701px) and (max-height:820px){
+  html body.home-view:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6) .shell > aside.sidebar .side-nav > .nav-item:not([data-page="settings"]):not(.logout-item){
+    height:29px !important; min-height:29px !important; max-height:29px !important; flex:0 0 29px !important;
+  }
+}
+<style id="ranim-sidebar-polish">
+/* Ranim sidebar polish: wider, taller green rail with airy reference-style navigation. */
+html body .shell > aside.sidebar {
+  flex: 0 0 164px !important;
+  width: 164px !important;
+  min-width: 164px !important;
+  max-width: 164px !important;
+  min-height: 100vh !important;
+  height: 100vh !important;
+  padding: 14px 12px 12px !important;
+  background: linear-gradient(180deg,#627957 0%,#536b49 48%,#405a3d 100%) !important;
+  border-right: 1px solid rgba(255,255,255,.20) !important;
+  box-shadow: 7px 0 22px rgba(45,67,42,.16) !important;
+  align-items: stretch !important;
+}
+html body .shell > aside.sidebar .side-mark {
+  width: 100% !important;
+  height: 82px !important;
+  margin: 0 auto 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 82px !important;
+}
+html body .shell > aside.sidebar .side-mark img {
+  width: 72px !important;
+  height: 72px !important;
+  object-fit: contain !important;
+}
+html body .shell > aside.sidebar .side-nav {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+html body .shell > aside.sidebar .side-nav > .nav-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 43px !important;
+  min-height: 43px !important;
+  flex: 0 0 43px !important;
+  padding: 0 12px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  border-radius: 15px !important;
+  color: #f2f1e9 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html body .shell > aside.sidebar .side-nav > .nav-item svg {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  stroke-width: 1.8 !important;
+  flex: 0 0 20px !important;
+}
+html body .shell > aside.sidebar .side-nav > .nav-item span {
+  display: block !important;
+  white-space: nowrap !important;
+  line-height: 1.15 !important;
+  text-shadow: 0 1px 2px rgba(24,40,20,.26) !important;
+}
+html body .shell > aside.sidebar .side-nav > .nav-item.active {
+  background: linear-gradient(90deg,#f0b7a7 0%,#e5a79b 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 14px rgba(42,62,38,.18) !important;
+}
+html body .shell > aside.sidebar .side-nav > .nav-item.active svg,
+html body .shell > aside.sidebar .side-nav > .nav-item.active span {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+html body .shell > aside.sidebar .side-foot {
+  width: 44px !important;
+  height: 44px !important;
+  margin: 10px auto 2px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ead7c5 !important;
+  color: #486143 !important;
+  border: 2px solid rgba(255,255,255,.55) !important;
+  box-shadow: 0 6px 14px rgba(30,50,28,.20) !important;
+}
+html body .shell > aside.sidebar .sidebar-botanical {
+  opacity: 1 !important;
+  z-index: 1 !important;
+}
+html body .shell > aside.sidebar .sidebar-botanical img.botanical-bottom {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  opacity: .94 !important;
+}
+html body .shell > aside.sidebar .sidebar-botanical img.botanical-top {
+  width: 100% !important;
+  height: 170px !important;
+  bottom: 68px !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  opacity: .82 !important;
+}
+@media (max-width:700px) {
+  html body .shell > aside.sidebar {
+    flex-basis: 78px !important; width: 78px !important; min-width: 78px !important; max-width: 78px !important;
+    padding: 10px 7px !important;
+  }
+  html body .shell > aside.sidebar .side-mark { height: 54px !important; flex-basis: 54px !important; }
+  html body .shell > aside.sidebar .side-mark img { width: 48px !important; height: 48px !important; }
+  html body .shell > aside.sidebar .side-nav > .nav-item { height: 48px !important; flex-basis: 48px !important; padding: 0 4px !important; flex-direction: column !important; justify-content: center !important; gap: 3px !important; font-size: 8px !important; }
+  html body .shell > aside.sidebar .side-nav > .nav-item svg { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; }
+  html body .shell > aside.sidebar .side-nav > .nav-item span { white-space: normal !important; text-align: center !important; }
+  html body .shell > aside.sidebar .sidebar-botanical img.botanical-top { display: none !important; }
+  html body .shell > aside.sidebar .sidebar-botanical img.botanical-bottom { height: 150px !important; }
+}
+
+/* block 3 [id="ranim-sidebar-fullpage"] */
+html, body { min-height:100% !important; height:auto !important; }
+html body .shell { min-height:100vh !important; align-items:stretch !important; }
+html body .shell > aside.sidebar { position:relative !important; top:auto !important; height:auto !important; min-height:100% !important; align-self:stretch !important; --gap-bottom:340px !important; --nh:42px !important; }
+html body .shell > aside.sidebar .sidebar-botanical { position:absolute !important; inset:0 !important; height:100% !important; min-height:100% !important; }
+html body .shell > aside.sidebar .sidebar-botanical img.botanical-bottom { bottom:0 !important; height:220px !important; max-height:none !important; }
+html body .shell > aside.sidebar .sidebar-botanical img.botanical-top { bottom:425px !important; height:170px !important; max-height:none !important; }
+@media (min-width:701px) {
+html body .shell > aside.sidebar .side-nav > .nav-item[data-page="settings"] { bottom:307px !important; top:auto !important; }
+html body .shell > aside.sidebar .side-nav > .nav-item.logout-item { bottom:261px !important; top:auto !important; }
+html body .shell > aside.sidebar .side-foot { bottom:357px !important; top:auto !important; }
+}
+
+/* block 4 [id="ranim-sidebar-spacing-final"] */
+/* Final spacing pass: airy navigation, visible account controls, and no change to document data. */
+html body .shell > aside.sidebar .side-nav {
+  gap: 21px !important;
+  padding-top: 16px !important;
+}
+html body .shell > aside.sidebar .side-nav > .nav-item:not([data-page="settings"]):not(.logout-item) {
+  height: 48px !important;
+  min-height: 48px !important;
+  flex: 0 0 48px !important;
+  margin-bottom: 2px !important;
+  border-radius: 16px !important;
+  font-size: 11.5px !important;
+}
+html body .shell > aside.sidebar .side-nav > .nav-item:not([data-page="settings"]):not(.logout-item) svg {
+  width: 21px !important; height: 21px !important; min-width: 21px !important; min-height: 21px !important;
+}
+html body .shell > aside.sidebar .side-nav > .nav-item.active {
+  min-height: 46px !important;
+  height: 46px !important;
+  flex-basis: 46px !important;
+}
+@media (min-width:701px) {
+  html body .shell > aside.sidebar .side-foot {
+    bottom: 340px !important;
+    width: 62px !important; height: 62px !important;
+    border: 2px solid rgba(255,255,255,.75) !important;
+  }
+  html body .shell > aside.sidebar .side-nav > .nav-item[data-page="settings"] {
+    bottom: 285px !important;
+    height: 42px !important; min-height:42px !important; flex-basis:42px !important;
+    margin-left: 12px !important; margin-right: 12px !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+  }
+  html body .shell > aside.sidebar .side-nav > .nav-item.logout-item {
+    bottom: 235px !important;
+    height: 42px !important; min-height:42px !important; flex-basis:42px !important;
+    margin-left: 12px !important; margin-right: 12px !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+    background: rgba(255,255,255,.12) !important;
+  }
+}
+/* Preserve the Documentation page content and row action arrows. */
+#page-documents, #page-documents .docs-table, #page-documents .docs-act { visibility: visible !important; }
+
+/* block 5 [id=\"docs-compact-fix\"] */
+/* ===== docs-compact-fix: Documents page sized for a laptop; the four summary boxes are clickable filters ===== */
+#page-documents .fc-hero{min-height:0 !important;padding:16px 26px !important;border-radius:20px !important;gap:16px !important}
+#page-documents .fc-eyebrow{font-size:10px !important;margin-bottom:7px !important}
+#page-documents .fc-title{font-size:clamp(22px,2.4vw,28px) !important;margin:0 0 6px !important}
+#page-documents .fc-lead{font-size:12.5px !important;line-height:1.5 !important;max-width:520px !important}
+#page-documents .fc-art{width:120px !important;height:92px !important;right:200px !important}
+#page-documents .fc-glass{width:76px !important;height:76px !important;margin:-38px 0 0 -38px !important;border-radius:20px !important}
+#page-documents .fc-glass em{font-size:9px !important}
+#page-documents .fc-glass small{display:none !important}
+#page-documents .fc-lines{width:24px !important;padding:4px !important;gap:3px !important}
+/* the Upload button sits inside the hero's right corner instead of taking its own row */
+#page-documents .fc-hero{position:relative !important;padding-right:210px !important}
+#page-documents .fc-actions{position:absolute !important;right:26px !important;top:50% !important;transform:translateY(-50%) !important;margin:0 !important;z-index:5 !important}
+#page-documents .fc-upload{padding:10px 18px !important;border-radius:13px !important;font-size:13px !important;box-shadow:0 6px 14px rgba(76,94,57,.25) !important}
+#page-documents .fc-stats{gap:12px !important;margin:0 0 12px !important}
+#page-documents .fc-stat{padding:11px 14px !important;gap:11px !important;border-radius:16px !important;align-items:center !important;cursor:pointer;user-select:none;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
+#page-documents .fc-stat:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(80,70,45,.12) !important;border-color:#cfd8bd !important}
+#page-documents .fc-stat:focus-visible{outline:3px solid rgba(110,123,78,.45);outline-offset:2px}
+#page-documents .fc-stat.is-active{background:linear-gradient(160deg,#f1f6ea,#e4edd8) !important;border-color:#7f9266 !important;box-shadow:0 0 0 2px rgba(127,146,102,.35),0 8px 18px rgba(76,94,57,.14) !important}
+#page-documents .fc-stat-ic{flex:0 0 34px !important;height:34px !important;border-radius:11px !important;font-size:14px !important}
+#page-documents .fc-stat small{font-size:12px !important}
+#page-documents .fc-stat strong{font-size:22px !important;margin:0 0 1px !important;line-height:1.1 !important}
+#page-documents .fc-stat em{font-size:10.5px !important}
+#page-documents .fc-expiry{padding:8px 16px !important;gap:12px !important;border-radius:14px !important;margin:0 0 12px !important;align-items:center !important}
+#page-documents .fc-expiry-ic{flex:0 0 30px !important;height:30px !important;border-radius:10px !important;font-size:14px !important}
+#page-documents .fc-expiry-txt strong{font-size:13px !important;display:inline !important;margin-right:8px}
+#page-documents .fc-expiry-txt span{font-size:12px !important;display:inline !important;margin:0 !important}
+#page-documents .fc-expiry-link{font-size:12px !important;align-self:center !important}
+#page-documents .fc-all{padding:14px 18px !important;border-radius:18px !important}
+#page-documents .fc-all-title{font-size:17px !important;margin-bottom:1px !important}
+#page-documents .fc-all-sub{margin:0 0 8px !important;font-size:11px !important}
+#page-documents .docs-toolbar{display:grid !important;grid-template-columns:minmax(180px,1fr) auto auto !important;align-items:center !important;gap:10px !important;margin:4px 0 10px !important}
+#page-documents .docs-search input{padding:8px 12px 8px 38px !important;border-radius:12px !important;font-size:12px !important}
+#page-documents .docs-tabs button{padding:6px 12px !important;font-size:11px !important}
+#page-documents .docs-sort{font-size:11px !important}
+#page-documents .docs-sort select{padding:6px 10px !important;border-radius:11px !important;font-size:11px !important}
+#page-documents .docs-table{min-width:0 !important}
+#page-documents .docs-table th,#page-documents .docs-table td{padding:8px 12px !important}
+#page-documents .docs-file-icon{width:24px !important;height:28px !important;border-radius:6px !important}
+#page-documents .docs-act{width:28px !important;height:28px !important;border-radius:8px !important;font-size:13px !important}
+#page-documents .docs-note{margin:8px 0 0 !important;font-size:10px !important}
+#page-documents .docs-foot{margin:10px 6px 0 !important;font-size:11px !important}
+@media (max-width:1100px){
+  #page-documents .docs-toolbar{grid-template-columns:1fr !important}
+  #page-documents .fc-art{display:none !important}
+  #page-documents .fc-hero{padding-right:190px !important}
+}
+@media (max-width:700px){
+  #page-documents .fc-hero{padding:14px 16px !important;flex-direction:column !important;align-items:flex-start !important}
+  #page-documents .fc-actions{position:static !important;transform:none !important;margin:10px 0 0 !important}
+  #page-documents .fc-stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+  #page-documents .fc-stat{padding:9px 10px !important;gap:8px !important}
+  #page-documents .fc-stat-ic{flex:0 0 28px !important;height:28px !important}
+  #page-documents .fc-stat strong{font-size:19px !important}
+  #page-documents .fc-stat em{display:none !important}
+  #page-documents .fc-expiry{flex-wrap:nowrap !important}
+  #page-documents .fc-expiry-txt strong{display:block !important}
+  #page-documents .fc-expiry-txt span{display:block !important;font-size:11px !important}
+  #page-documents .docs-table-wrap{overflow:auto}
+  #page-documents .docs-table{min-width:640px !important}
+}
+

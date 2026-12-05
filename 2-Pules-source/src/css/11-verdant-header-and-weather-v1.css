@@ -1,0 +1,719 @@
+/* @file 11-verdant-header-and-weather-v1.css
+   Contents:
+   - style block 10: verdant-pink-floral-finish-2026-11-08
+   - Pink floral visual finish. Layout, page content and existing interactions are preserved.
+   - style block 11: verdant-sidebar-content-height-fix
+   - style block 12: home-header-reference-only
+   - Home hero header restyle only — based on the supplied reference
+   - style block 13: verdant-header-weather-refinement
+   - Header-only refinement: center greeting and make weather airy, not a square tile.
+   - style block 14: verdant-header-weather-final-tweak
+   - style block 15: plain-weather-no-frame-final
+   - Plain weather display: no glass box, no decorative flower.
+*/
+/* ===== style block 10: verdant-pink-floral-finish-2026-11-08 ===== */
+
+/* Pink floral visual finish. Layout, page content and existing interactions are preserved. */
+
+:root {
+  --rose: #d99eaf !important;
+  --rose-soft: #f5dfe6 !important;
+  --sage: #b7a1ae !important;
+}
+body {
+  background: linear-gradient(135deg,#fff9fb 0%,#f8edf2 48%,#f5e8ee 100%) !important;
+  color: #493642 !important;
+}
+.sidebar:before {
+  background: radial-gradient(ellipse at 15% 18%,rgba(255,230,237,.23),transparent 38%),linear-gradient(180deg,transparent 65%,rgba(74,35,54,.18)) !important;
+}
+.sidebar .nav-item.active,
+.sidebar .nav-item[aria-current="page"] {
+  background: linear-gradient(110deg,#f8dce5,#e8bdcc) !important;
+  color: #674453 !important;
+  box-shadow: 0 5px 14px rgba(80,43,59,.16),inset 0 1px rgba(255,255,255,.72) !important;
+}
+.hero-banner {
+  border-color: #fff !important;
+}
+.hero-banner .hb-title {
+  color: #513c49 !important;
+}
+.hero-banner .hb-sub {
+  color: #8a6d7b !important;
+}
+.hero-banner .hb-date,
+.hero-banner .hb-wx {
+  background: rgba(255,249,251,.82) !important;
+  border-color: #fff !important;
+}
+#page-home .focus-row>.card {
+  background: linear-gradient(145deg,#fffafd,#f6e5ec) !important;
+  border-color: #fff !important;
+  box-shadow: 0 7px 22px rgba(130,83,105,.10),inset 0 1px rgba(255,255,255,.95) !important;
+}
+#page-home .focus-card:after {
+  background: radial-gradient(circle,#e7b5c5 0 12%,#f7dfe7 13% 36%,transparent 68%) !important;
+}
+#page-home .focus-icon {
+  color: #bd8297 !important;
+}
+#page-home .today-progress-ring {
+  border-color: #b77d94 !important;
+}
+#page-home .satisfaction-card {
+  background: linear-gradient(135deg,#fff8fb,#f4dfe8) !important;
+}
+#page-home .home-quick-actions {
+  background: linear-gradient(135deg,#fffafd 0%,#f6e2e9 55%,#f1dce5 100%) !important;
+  border-color: #fff !important;
+  box-shadow: 0 8px 24px rgba(130,83,105,.11),inset 0 1px rgba(255,255,255,.95) !important;
+}
+#page-home .home-quick-actions .card-title,
+#page-home .project-overview-card .card-title {
+  color: #563d4b !important;
+}
+#page-home .home-quick-actions .card-sub,
+#page-home .project-overview-card .card-sub {
+  color: #987b8a !important;
+}
+#page-home .home-quick-actions .qa-btn {
+  background: linear-gradient(145deg,#fffafd 0%,#f8e8ee 58%,#f1dce5 100%) !important;
+  border-color: #ebcbd7 !important;
+  color: #604657 !important;
+  box-shadow: 0 3px 0 #e5c3d0,0 7px 14px rgba(120,75,97,.11),inset 0 1px 0 #fff !important;
+}
+#page-home .home-quick-actions .qa-btn:hover {
+  border-color: #dba8bb !important;
+  box-shadow: 0 4px 0 #e5c3d0,0 10px 17px rgba(120,75,97,.15),inset 0 1px 0 #fff !important;
+}
+#page-home .project-overview-card {
+  background: linear-gradient(145deg,#fffafd 0%,#f7e6ed 62%,#f1dfe8 100%) !important;
+  border-color: #fff !important;
+  box-shadow: 0 7px 20px rgba(130,83,105,.10),inset 0 1px 0 rgba(255,255,255,.96) !important;
+}
+#page-home .project-overview-card .project-view-tabs {
+  border-bottom-color: #e8cbd7 !important;
+}
+#page-home .project-overview-card .project-view-tab {
+  color: #987d8c !important;
+}
+#page-home .project-overview-card .project-view-tab.active {
+  color: #a65f7d !important;
+}
+#page-home .project-overview-card .project-view-tab.active:after {
+  background: #d28da5 !important;
+}
+#page-home .gallery-project-card {
+  background: linear-gradient(145deg,#fffafd,#f7e8ee) !important;
+  border-color: #ebd1dc !important;
+  box-shadow: 0 3px 9px rgba(120,75,97,.08),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+#page-home .gallery-project-card:hover {
+  border-color: #d9a4b8 !important;
+  box-shadow: 0 7px 14px rgba(120,75,97,.14) !important;
+}
+#page-home .gallery-project-visual {
+  background: linear-gradient(135deg,#f8e4eb,#edd4df) !important;
+}
+#page-home .gallery-project-info strong {
+  color: #594250 !important;
+}
+#page-home .gallery-project-info small {
+  color: #987d8c !important;
+}
+#page-home .gallery-status {
+  background: #f3dbe4 !important;
+  color: #9d617a !important;
+}
+#page-home .project-overview-card:after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -34px;
+  width: 150px;
+  height: 150px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20220%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23bd858f%22%20stroke-width%3D%222%22%20opacity%3D%22.72%22%3E%3Cpath%20d%3D%22M112%20210Q95%20155%20122%20111Q143%2078%20181%2056M109%20180Q74%20145%2042%20139M128%20125Q162%20127%20188%20105%22%2F%3E%3Cpath%20d%3D%22M122%20158Q151%20137%20164%20151Q148%20177%20122%20158ZM82%20157Q58%20132%2038%20147Q52%20171%2082%20157ZM151%2091Q169%2066%20192%2077Q181%20100%20151%2091Z%22%20fill%3D%22%23d9a7b0%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28113%2075%29%22%3E%3Cg%20fill%3D%22%23f1cbd1%22%20stroke%3D%22%23c98e9b%22%20stroke-width%3D%221.2%22%3E%3Cellipse%20cy%3D%22-19%22%20rx%3D%2212%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cy%3D%2219%22%20rx%3D%2212%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cx%3D%22-19%22%20rx%3D%2221%22%20ry%3D%2212%22%2F%3E%3Cellipse%20cx%3D%2219%22%20rx%3D%2221%22%20ry%3D%2212%22%2F%3E%3Cellipse%20cx%3D%22-14%22%20cy%3D%22-14%22%20rx%3D%2212%22%20ry%3D%2218%22%20transform%3D%22rotate%28-45%20-14%20-14%29%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%22-14%22%20rx%3D%2212%22%20ry%3D%2218%22%20transform%3D%22rotate%2845%2014%20-14%29%22%2F%3E%3Cellipse%20cx%3D%22-14%22%20cy%3D%2214%22%20rx%3D%2212%22%20ry%3D%2218%22%20transform%3D%22rotate%2845%20-14%2014%29%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2214%22%20rx%3D%2212%22%20ry%3D%2218%22%20transform%3D%22rotate%28-45%2014%2014%29%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%229%22%20fill%3D%22%23d9ad79%22%2F%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23f8e7b9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2845%2048%29%20scale%28.55%29%22%3E%3Cg%20fill%3D%22%23f4d8dc%22%20stroke%3D%22%23d5a0aa%22%20stroke-width%3D%221.5%22%3E%3Cellipse%20cy%3D%22-19%22%20rx%3D%2212%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cy%3D%2219%22%20rx%3D%2212%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cx%3D%22-19%22%20rx%3D%2221%22%20ry%3D%2212%22%2F%3E%3Cellipse%20cx%3D%2219%22%20rx%3D%2221%22%20ry%3D%2212%22%2F%3E%3Cellipse%20cx%3D%22-14%22%20cy%3D%22-14%22%20rx%3D%2212%22%20ry%3D%2218%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2214%22%20rx%3D%2212%22%20ry%3D%2218%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%229%22%20fill%3D%22%23d9ad79%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: .24;
+  pointer-events: none;
+}
+/* Small floral details at the lower sidebar and section edges, without covering controls. */
+
+@media(max-width:700px) {
+  .hero-banner:after {
+    width: 125px;
+    height: 125px;
+    right: -8px;
+    opacity: .42;
+  }
+}
+/* WEATHER THEMES — full dashboard canvas, not only the weather banner. */
+
+body.home-view .main-area {
+  min-height: 100vh !important;
+  transition: background .65s ease,background-color .65s ease !important;
+  background-color: #f8edf1 !important;
+}
+body.home-view.weather-sunny .main-area {
+  background: radial-gradient(ellipse at 82% 5%,rgba(255,226,157,.34),transparent 32%),linear-gradient(135deg,#fff8e9 0%,#fbf0e5 42%,#f7e9ed 100%) !important;
+}
+body.home-view.weather-cloudy .main-area {
+  background: radial-gradient(ellipse at 78% 4%,rgba(255,255,255,.78),transparent 34%),linear-gradient(135deg,#f1f3f1 0%,#e8edf0 48%,#eee9f0 100%) !important;
+}
+body.home-view.weather-rainy .main-area {
+  background: radial-gradient(ellipse at 80% 4%,rgba(199,216,238,.42),transparent 34%),linear-gradient(135deg,#e8eef7 0%,#e2e9f2 48%,#eee8f0 100%) !important;
+}
+body.home-view.weather-night .main-area {
+  background: radial-gradient(ellipse at 82% 5%,rgba(157,143,190,.22),transparent 34%),linear-gradient(135deg,#e9e5f0 0%,#e2e1ed 48%,#eee5ed 100%) !important;
+}
+body.home-view #page-home {
+  background: transparent !important;
+}
+body.home-view .app {
+  background: transparent !important;
+}
+/* Remove all decorative flower artwork around the weather area. */
+
+#page-home .hero-floral-art,
+#page-home .hero-banner:after,
+#page-home .hero-banner .weather-flower {
+  display: none !important;
+  content: none !important;
+  background-image: none !important;
+}
+/* Let the hero reflect the selected weather while the rest of the dashboard changes too. */
+
+#page-home .hero-banner {
+  transition: background .65s ease,background-color .65s ease !important;
+}
+#page-home .hero-banner.weather-sunny {
+  background: radial-gradient(circle at 82% 28%,rgba(255,225,142,.72),transparent 22%),linear-gradient(112deg,#f9e8c9 0%,#fff4df 48%,#f6e2e9 100%) !important;
+}
+#page-home .hero-banner.weather-cloudy {
+  background: radial-gradient(ellipse at 78% 22%,rgba(255,255,255,.88),transparent 30%),linear-gradient(112deg,#dfe7e8 0%,#edf0ef 52%,#e9e4ed 100%) !important;
+}
+#page-home .hero-banner.weather-rainy {
+  background: radial-gradient(ellipse at 78% 20%,rgba(202,218,239,.62),transparent 30%),linear-gradient(112deg,#cbd8e9 0%,#e0e8f2 52%,#e8e2ee 100%) !important;
+}
+#page-home .hero-banner.weather-night {
+  background: radial-gradient(circle at 78% 28%,rgba(191,179,222,.34),transparent 22%),linear-gradient(112deg,#66627f 0%,#89819f 52%,#b09aae 100%) !important;
+}
+#page-home .hero-banner.weather-night .hb-title,
+#page-home .hero-banner.weather-night .hb-sub,
+#page-home .hero-banner.weather-night .hb-date,
+#page-home .hero-banner.weather-night .hb-date strong,
+#page-home .hero-banner.weather-night .hb-date small {
+  color: #fff !important;
+}
+#page-home .hero-banner.weather-night .hb-date {
+  background: rgba(54,47,75,.25) !important;
+  border-color: rgba(255,255,255,.35) !important;
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 11: verdant-sidebar-content-height-fix ===== */
+
+/* Fix: let the green sidebar stretch with the complete Home content, not only 100vh.
+   Keep the established width, navigation/icon sizing, colors and floral placement. */
+
+@media (min-width:701px) {
+  html body.home-view .shell {
+    display: flex !important;
+    align-items: stretch !important;
+    min-height: 100vh !important;
+    height: auto !important;
+  }
+  html body.home-view .sidebar {
+    position: relative !important;
+    top: auto !important;
+    align-self: stretch !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 12: home-header-reference-only ===== */
+
+/* Home hero header restyle only — based on the supplied reference */
+
+#page-home .hero-banner {
+  min-height: 290px !important;
+  height: 290px !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(260px,34%) minmax(360px,1fr) minmax(150px,19%) !important;
+  align-items: center !important;
+  gap: 18px !important;
+  padding: 20px 28px 18px 0 !important;
+  margin: 0 0 18px !important;
+  border-radius: 0 0 22px 22px !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  background-image: url("../assets/8e120fcfbb.jpg"),linear-gradient(110deg,#f5e4d8 0%,#f8eee5 54%,#f2e4d8 100%) !important;
+  background-repeat: no-repeat !important;
+  background-position: left center !important;
+  background-size: 34% 100%,100% 100% !important;
+  box-shadow: none !important;
+}
+#page-home .hero-banner .hb-hills,
+#page-home .hero-banner .hb-leaves.l {
+  display: none !important;
+}
+#page-home .hero-banner .hb-leaves.r {
+  display: block !important;
+  left: auto !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 19% !important;
+  height: 88% !important;
+  opacity: .48 !important;
+  z-index: 0 !important;
+}
+#page-home .hero-banner .hb-text {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  z-index: 2 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#page-home .hero-banner .hb-title-row {
+  justify-content: center !important;
+  gap: 12px !important;
+}
+#page-home .hero-banner .hb-title {
+  font-family: Georgia,'Times New Roman',serif !important;
+  font-size: clamp(27px,2.7vw,42px) !important;
+  line-height: 1.12 !important;
+  font-weight: 600 !important;
+  color: #214333 !important;
+  white-space: normal !important;
+}
+#page-home .hero-banner .hb-leaf {
+  width: 34px !important;
+  height: 34px !important;
+  color: #78956d !important;
+}
+#page-home .hero-banner .hb-sub {
+  display: none !important;
+}
+#page-home .hero-banner .hb-date {
+  margin: 22px 0 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+#page-home .hero-banner .hb-date-ic {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #315d45 !important;
+}
+#page-home .hero-banner .hb-date-ic svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+#page-home .hero-banner .hb-date strong {
+  font: 600 17px Georgia,'Times New Roman',serif !important;
+  color: #263d30 !important;
+}
+#page-home .hero-banner .hb-date small {
+  display: none !important;
+}
+#page-home .hero-banner .hb-wx {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  width: 150px !important;
+  height: 150px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 14px !important;
+  border-radius: 26px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255,255,255,.62) !important;
+  border: 1px solid rgba(255,255,255,.65) !important;
+  box-shadow: 0 8px 28px rgba(87,70,51,.08) !important;
+  backdrop-filter: blur(8px) !important;
+  z-index: 2 !important;
+}
+#page-home .hero-banner .hb-wx-now {
+  justify-content: center !important;
+}
+#page-home .hero-banner .hb-wx-ic {
+  width: 112px !important;
+  height: 112px !important;
+}
+#page-home .hero-banner .hb-wx-now>div:not(.hb-wx-ic),
+#page-home .hero-banner .hb-div,
+#page-home .hero-banner .hb-stats {
+  display: none !important;
+}
+@media(max-width:900px) {
+  #page-home .hero-banner {
+    min-height: 250px !important;
+    height: 250px !important;
+    grid-template-columns: minmax(190px,30%) minmax(250px,1fr) 118px !important;
+    padding-right: 16px !important;
+    background-size: 32% 100%,100% 100% !important;
+  }
+  #page-home .hero-banner .hb-wx {
+    width: 112px !important;
+    height: 112px !important;
+    border-radius: 22px !important;
+  }
+  #page-home .hero-banner .hb-wx-ic {
+    width: 86px !important;
+    height: 86px !important;
+  }
+  #page-home .hero-banner .hb-date {
+    margin-top: 16px !important;
+  }
+}
+@media(max-width:620px) {
+  #page-home .hero-banner {
+    min-height: 220px !important;
+    height: auto !important;
+    grid-template-columns: 1fr 88px !important;
+    grid-template-rows: 1fr !important;
+    gap: 8px !important;
+    padding: 20px 12px 18px 34% !important;
+    background-size: 36% 100%,100% 100% !important;
+    border-radius: 0 0 18px 18px !important;
+  }
+  #page-home .hero-banner .hb-text {
+    grid-column: 1 !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  #page-home .hero-banner .hb-title-row {
+    justify-content: flex-start !important;
+  }
+  #page-home .hero-banner .hb-title {
+    font-size: 22px !important;
+  }
+  #page-home .hero-banner .hb-leaf {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  #page-home .hero-banner .hb-date {
+    justify-content: flex-start !important;
+    margin-top: 12px !important;
+  }
+  #page-home .hero-banner .hb-date strong {
+    font-size: 12px !important;
+  }
+  #page-home .hero-banner .hb-wx {
+    grid-column: 2 !important;
+    width: 82px !important;
+    height: 82px !important;
+    padding: 8px !important;
+  }
+  #page-home .hero-banner .hb-wx-ic {
+    width: 66px !important;
+    height: 66px !important;
+  }
+  #page-home .hero-banner .hb-leaves.r {
+    display: none !important;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 13: verdant-header-weather-refinement ===== */
+
+/* Header-only refinement: center greeting and make weather airy, not a square tile. */
+
+@media (min-width: 701px) {
+  body.home-view #page-home .hero-banner .hb-text {
+    left: 52% !important;
+    width: 40% !important;
+    transform: translate(-50%, -50%) !important;
+    text-align: center !important;
+  }
+  body.home-view #page-home .hero-banner .hb-title-row {
+    justify-content: center !important;
+  }
+  body.home-view #page-home .hero-banner .hb-date {
+    justify-content: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  body.home-view #page-home .hero-banner .hb-wx {
+    position: absolute !important;
+    right: 3.5% !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 142px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    z-index: 4 !important;
+  }
+  body.home-view #page-home .hero-banner .hb-wx-now {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+  }
+  body.home-view #page-home .hero-banner .hb-wx-ic {
+    width: 88px !important;
+    height: 88px !important;
+  }
+  body.home-view #page-home .hero-banner .hb-temp {
+    font: 700 17px/1.2 Georgia, serif !important;
+    color: #315b43 !important;
+    text-align: center !important;
+    margin-top: 2px !important;
+  }
+  body.home-view #page-home .hero-banner .hb-state {
+    display: block !important;
+    font: 600 10px/1.3 Inter, sans-serif !important;
+    color: #65745b !important;
+    text-align: center !important;
+    margin-top: 1px !important;
+  }
+  body.home-view #page-home .hero-banner .hb-feels,
+  body.home-view #page-home .hero-banner .hb-div,
+  body.home-view #page-home .hero-banner .hb-stats {
+    display: none !important;
+  }
+  body.home-view #page-home .hero-banner .hero-floral-art {
+    display: block !important;
+    position: absolute !important;
+    right: 0.5% !important;
+    bottom: -15px !important;
+    width: 150px !important;
+    height: 145px !important;
+    opacity: .85 !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+  }
+}
+@media (max-width: 700px) {
+  body.home-view #page-home .hero-banner .hb-text {
+    left: 59% !important;
+    width: 42% !important;
+  }
+  body.home-view #page-home .hero-banner .hb-wx {
+    right: 2% !important;
+    top: 8px !important;
+    width: 70px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body.home-view #page-home .hero-banner .hb-wx-ic {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  body.home-view #page-home .hero-banner .hb-temp {
+    font-size: 12px !important;
+    text-align: center !important;
+  }
+  body.home-view #page-home .hero-banner .hb-state {
+    display: block !important;
+    font-size: 8px !important;
+    text-align: center !important;
+  }
+  body.home-view #page-home .hero-banner .hb-feels,
+  body.home-view #page-home .hero-banner .hb-div,
+  body.home-view #page-home .hero-banner .hb-stats {
+    display: none !important;
+  }
+  body.home-view #page-home .hero-banner .hero-floral-art {
+    display: block !important;
+    right: -3% !important;
+    bottom: -10px !important;
+    width: 95px !important;
+    height: 100px !important;
+    opacity: .55 !important;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 14: verdant-header-weather-final-tweak ===== */
+
+\n/* Only the Home hero header is affected. The existing weather button and JS click handler remain intact. */\n@media (min-width:701px) {
+  \n body.home-view #page-home .hero-banner .hb-text{left: 53% !important;
+  top: 50% !important;
+  width: 42% !important;
+  max-width: 520px !important;
+  transform: translate(-50%,-50%) !important;
+  text-align: center!important}\n body.home-view #page-home .hero-banner .hb-title-row,body.home-view #page-home .hero-banner .hb-date{justify-content:center!important}\n body.home-view #page-home .hero-banner .hb-date{margin-left:auto !important;
+  margin-right: auto!important}\n body.home-view #page-home .hero-banner #heroWeatherCard{position:absolute !important;
+  right: 4% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 88px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  cursor: pointer !important;
+  z-index: 5!important}\n body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now{display:flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0!important}\n body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-ic{width:52px !important;
+  height: 52px!important}\n body.home-view #page-home .hero-banner #heroWeatherCard .hb-temp{display:block !important;
+  margin: 0 !important;
+  font: 600 13px/1.2 Georgia,serif !important;
+  color: #365b43 !important;
+  text-align: center!important}\n body.home-view #page-home .hero-banner #heroWeatherCard .hb-state,body.home-view #page-home .hero-banner #heroWeatherCard .hb-feels,body.home-view #page-home .hero-banner #heroWeatherCard .hb-div,body.home-view #page-home .hero-banner #heroWeatherCard .hb-stats{display:none!important}\n body.home-view #page-home .hero-banner #heroWeatherCard:after{content:"" !important;
+  position: absolute !important;
+  right: -25px !important;
+  bottom: -5px !important;
+  width: 30px !important;
+  height: 48px !important;
+  pointer-events: none !important;
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 64'%3E%3Cpath d='M5 62C9 43 18 23 34 4' fill='none' stroke='%23778962' stroke-width='2'/%3E%3Cpath d='M15 39C2 39 0 29 3 21c11 1 17 8 12 18ZM23 25C22 13 29 7 38 7c1 10-5 17-15 18Z' fill='%2395a77f'/%3E%3Cpath d='M30 8c-5-4-4-9 0-11 5 2 6 7 0 11Z' fill='%23e6b2a6'/%3E%3C/svg%3E")!important}\n;
+}
+\n@media(max-width:700px) {
+  \n body.home-view #page-home .hero-banner .hb-text{left: 58% !important;
+  width: 40%!important}\n body.home-view #page-home .hero-banner #heroWeatherCard{right:2% !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 58px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none!important}\n body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-ic{width:38px !important;
+  height: 38px!important}\n body.home-view #page-home .hero-banner #heroWeatherCard .hb-temp{display:block !important;
+  font: 600 10px Georgia,serif !important;
+  text-align: center!important}\n body.home-view #page-home .hero-banner #heroWeatherCard .hb-state,body.home-view #page-home .hero-banner #heroWeatherCard .hb-feels,body.home-view #page-home .hero-banner #heroWeatherCard .hb-div,body.home-view #page-home .hero-banner #heroWeatherCard .hb-stats{display:none!important}\n;
+}
+\n /* Ranim's latest Home adjustments: Team Pulse must size to its own content, not stretch down over the Upcoming Events card. Keep People Behind the Progress visually connected to the Workforce Insights card above it. */ @media (min-width:701px) {
+  html body.home-view #page-home: not(#z1):not(#z2):not(#z3) .layout > .sidebar-col > .card:has(#celebrationsList){
+    flex:0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: stretch !important;
+  overflow: visible !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 0 !important;
+  }
+  html body.home-view #page-home: not(#z1):not(#z2):not(#z3) .layout > .sidebar-col > .card:has(#celebrationsList) #celebrationsList{
+    flex:0 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 112px !important;
+  overflow-y: auto !important;
+  }
+  html body.home-view #page-home: not(#z1):not(#z2):not(#z3) .layout > .sidebar-col > .card:has(#celebrationsList) #pulseSurveyBox{
+    flex:0 0 auto !important;
+  min-height: 0 !important;
+  }
+  html body.home-view #page-home: not(#z1):not(#z2):not(#z3) .layout > .sidebar-col{
+    gap:12px !important;
+  }
+  html body.home-view #page-home: not(#z1):not(#z2):not(#z3) .layout > .main > #ppCard{
+    margin-top:0 !important;
+  margin-bottom: 0 !important;
+  align-self: stretch !important;
+  };
+}
+/* ===== style block 15: plain-weather-no-frame-final ===== */
+
+/* Plain weather display: no glass box, no decorative flower. */
+
+body.home-view #page-home .hero-banner .hb-wx {
+  min-width: 0 !important;
+  outline-offset: 5px;
+}
+body.home-view #page-home .hero-banner .hb-wx:hover,
+body.home-view #page-home .hero-banner .hb-wx:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: translateY(-50%) !important;
+}
+body.home-view #page-home .hero-banner .hb-state {
+  display: block !important;
+  margin-top: 5px !important;
+  font: 600 13px Inter,sans-serif !important;
+  color: var(--hb-ink) !important;
+}
+body.home-view #page-home .hero-banner .hb-feels,
+body.home-view #page-home .hero-banner .hb-div,
+body.home-view #page-home .hero-banner .hb-stats {
+  display: none !important;
+}
+#page-home .hero-banner.weather-partly {
+  background: linear-gradient(112deg,#e8e9e4 0%,#f3eee0 55%,#e8eee8 100%) !important;
+}
+#page-home .hero-banner.weather-windy {
+  background: linear-gradient(112deg,#dce9e7 0%,#edf1eb 55%,#e5e9e2 100%) !important;
+}
+@media(max-width:700px) {
+  body.home-view #page-home .hero-banner .hb-wx {
+    gap: 7px !important;
+  }
+  body.home-view #page-home .hero-banner .hb-wx-now {
+    gap: 7px !important;
+  }
+  body.home-view #page-home .hero-banner .hb-state {
+    font-size: 10px !important;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+

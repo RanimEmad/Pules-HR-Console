@@ -1,0 +1,717 @@
+/* @file 17-final-fixes-weather-sidebar-home-compact.css
+   Contents:
+   - style block 54: weather-image-flush-right-final
+   - style block 55: project-svg-icons-final
+   - Project icons in the dashboard palette (green + cool pink) on matching pastel tiles.
+   - style block 56: weather-icons-clean-final
+   - The new 3D weather icons are complete drawings: hide the old extra cloud that was painted on top of 
+   - style block 57: swap-action-center-workforce-insights
+   - Home: Workforce Insights now sits above Action Center (Project Overview stays first).
+   - style block 58: focus-card-title-number-final
+   - Focus Mode card: centred title, bigger hours number (sized to the box), green flower artwork.
+   - style block 59: focus-icon-green-and-sidebar-foot-final
+   - Focus Mode: the small flower next to the title is green (the big artwork keeps its original pink).
+   - style block 60: remove-sidebar-pulse-mark
+   - Removed: the pulse (heartbeat) logo tile at the top of the sidebar.
+   - style block 61: home-compact-layout-final
+   - ...
+*/
+/* ===== style block 54: weather-image-flush-right-final ===== */
+
+/* Weather: the artwork now belongs to the header itself, so it starts at the far right edge (full height),
+   with no panel/box behind it. The temperature + icon keep their current centred position. */
+
+html body.home-view:not(#z1):not(#z2):not(#z3) #page-home .hero-banner #heroWeatherCard {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body.home-view:not(#z1):not(#z2):not(#z3) #page-home .hero-banner #heroWeatherCard::before,
+html body.home-view:not(#z1):not(#z2):not(#z3) #page-home .hero-banner #heroWeatherCard::after {
+  display: none !important;
+  content: none !important;
+}
+html body.home-view:not(#z1):not(#z2):not(#z3) #page-home .hero-banner > img.weather-panel-bg {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: min(176px,15%) !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+  object-position: right center !important;
+  opacity: 1 !important;
+  filter: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  z-index: 9 !important;
+  display: block !important;
+  -webkit-mask-image: linear-gradient(to right,transparent 0,#000 24%) !important;
+  mask-image: linear-gradient(to right,transparent 0,#000 24%) !important;
+}
+/* ===== style block 55: project-svg-icons-final ===== */
+
+/* Project icons in the dashboard palette (green + cool pink) on matching pastel tiles. */
+
+html body:not(#z1):not(#z2):not(#z3) .project-svg-icon {
+  background: none !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .project-svg-icon svg {
+  display: block !important;
+  width: 78px !important;
+  height: 78px !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 5px 5px rgba(60,50,60,.16)) !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .gallery-project-visual,
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .proj-thumb {
+  height: 98px !important;
+  display: grid !important;
+  place-items: center !important;
+}
+html body:not(#z1):not(#z2):not(#z3) #page-projects .proj-thumb {
+  height: 132px !important;
+  display: grid !important;
+  place-items: center !important;
+}
+html body:not(#z1):not(#z2):not(#z3) #page-projects .project-svg-icon svg {
+  width: 98px !important;
+  height: 98px !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="laptop"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="laptop"]) {
+  background: linear-gradient(135deg,#dcecdd,#c4dfc9) !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="people"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="people"]) {
+  background: linear-gradient(135deg,#f8e3ec,#efcfdd) !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="chart"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="chart"]) {
+  background: linear-gradient(135deg,#dcecdd,#c4dfc9) !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="target"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="target"]) {
+  background: linear-gradient(135deg,#f8e3ec,#efcfdd) !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="gear"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="gear"]) {
+  background: linear-gradient(135deg,#dcecdd,#c4dfc9) !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="cloud"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="cloud"]) {
+  background: linear-gradient(135deg,#f8e3ec,#efcfdd) !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="phone"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="phone"]) {
+  background: linear-gradient(135deg,#dcecdd,#c4dfc9) !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="palette"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="palette"]) {
+  background: linear-gradient(135deg,#f8e3ec,#efcfdd) !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .gallery-project-visual:has(.project-svg-icon[data-ic="folder"]),
+html body:not(#z1):not(#z2):not(#z3) .proj-thumb:has(.project-svg-icon[data-ic="folder"]) {
+  background: linear-gradient(135deg,#dcecdd,#c4dfc9) !important;
+}
+/* ===== style block 56: weather-icons-clean-final ===== */
+
+/* The new 3D weather icons are complete drawings: hide the old extra cloud that was painted on top of every icon. */
+
+html body.home-view:not(#z1):not(#z2):not(#z3) #page-home .hero-banner #heroWeatherCard .hb-wx-ic::before,
+html body.home-view:not(#z1):not(#z2):not(#z3) #page-home .hero-banner #heroWeatherCard .hb-wx-ic::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body.home-view:not(#z1):not(#z2):not(#z3) #page-home .hero-banner #heroWeatherCard .hb-wx-ic {
+  width: 76px !important;
+  height: 76px !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body.home-view:not(#z1):not(#z2):not(#z3) #page-home .hero-banner #heroWeatherCard .hb-wx-ic svg {
+  filter: drop-shadow(0 4px 4px rgba(70,50,60,.16)) !important;
+}
+/* ===== style block 57: swap-action-center-workforce-insights ===== */
+
+/* Home: Workforce Insights now sits above Action Center (Project Overview stays first). */
+
+html body #page-home .layout .insights-card.wf-card:not(#z1):not(#z2) {
+  order: 2 !important;
+}
+html body #page-home .layout .action-card:not(#z1):not(#z2) {
+  order: 3 !important;
+}
+/* ===== style block 58: focus-card-title-number-final ===== */
+
+/* Focus Mode card: centred title, bigger hours number (sized to the box), green flower artwork. */
+
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-card .card-eyebrow {
+  align-self: center !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 6px !important;
+  text-align: center !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-card .focus-ring-label #focusCountdown {
+  font-size: 46px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.5px !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-card .focus-ring-label .focus-ring-sub {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  margin-top: 4px !important;
+}
+/* ===== style block 59: focus-icon-green-and-sidebar-foot-final ===== */
+
+/* Focus Mode: the small flower next to the title is green (the big artwork keeps its original pink). */
+
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-card .focus-icon {
+  filter: hue-rotate(128deg) saturate(.85) brightness(.98) !important;
+  -webkit-filter: hue-rotate(128deg) saturate(.85) brightness(.98) !important;
+}
+/* Home sidebar: Settings + avatar sit together in the green gap between the two flower clusters. */
+
+@media (min-width:701px) {
+  html body:not(#z1):not(#z2):not(#z3) .shell > aside.sidebar .side-nav {
+    position: static !important;
+  }
+  html body:not(#z1):not(#z2):not(#z3) .shell > aside.sidebar .side-nav > .nav-item[data-page="settings"] {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    width: auto !important;
+    margin: 0 12px !important;
+    justify-content: center !important;
+    z-index: 3 !important;
+  }
+  html body:not(#z1):not(#z2):not(#z3) .shell > aside.sidebar .side-foot {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    margin: 0 auto !important;
+    z-index: 3 !important;
+    width: 62px !important;
+    height: 62px !important;
+    border-radius: 50% !important;
+    background: url("../assets/1b01e2d6b8.jpg") center/cover no-repeat,#e8d9c2 !important;
+    font-size: 0 !important;
+    color: transparent !important;
+    text-indent: -999px !important;
+    overflow: hidden !important;
+    border: 3px solid rgba(255,250,243,.92) !important;
+    box-shadow: 0 6px 16px rgba(10,30,18,.32) !important;
+  }
+}
+/* Attendance timeline: break points in pink */
+
+.wf-card {
+  --af-break-pink: #E8A3C0;
+}
+/* ===== style block 60: remove-sidebar-pulse-mark ===== */
+
+/* Removed: the pulse (heartbeat) logo tile at the top of the sidebar. */
+
+html body:not(#z1):not(#z2):not(#z3) .shell > aside.sidebar .side-mark {
+  display: none !important;
+}
+/* ===== style block 61: home-compact-layout-final ===== */
+
+/* 1) Quick Actions: one compact row of 8 */
+
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) {
+  padding: 14px 18px 16px !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) .card-head {
+  margin-bottom: 10px !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) .qa-grid {
+  grid-template-columns: repeat(8,minmax(0,1fr)) !important;
+  gap: 10px !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) .qa-btn {
+  min-height: 84px !important;
+  height: auto !important;
+  padding: 9px 6px !important;
+  gap: 5px !important;
+  font-size: 12.5px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) .qa-icon {
+  width: 38px !important;
+  height: 38px !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) .qa-icon svg {
+  width: 38px !important;
+  height: 38px !important;
+}
+@media(max-width:1100px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) .qa-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 10px !important;
+    padding: 2px 2px 8px !important;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) .qa-grid::-webkit-scrollbar {
+    display: none;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions:not(.qa-large) .qa-btn {
+    flex: 0 0 102px !important;
+    width: 102px !important;
+    min-height: 84px !important;
+    padding: 9px 4px !important;
+    font-size: 12px !important;
+    scroll-snap-align: start;
+    overflow-wrap: anywhere;
+  }
+}
+/* 2) Urgent pill in the page header (Home only) */
+
+.urgent-pill {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e3b3c7;
+  background: linear-gradient(135deg,#fbe6ee,#f3cfdd);
+  color: #8f3f66;
+  font: 700 12.5px/1 inherit;
+  font-family: inherit;
+  padding: 9px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(143,63,102,.14);
+  transition: transform .15s;
+}
+.urgent-pill:hover {
+  transform: translateY(-1px);
+}
+.urgent-pill b {
+  background: #c4628f;
+  color: #fff;
+  border-radius: 999px;
+  min-width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11.5px;
+  padding: 0 5px;
+}
+body.home-view .urgent-pill.has-items {
+  display: inline-flex;
+}
+.action-card.flash-card {
+  animation: flashCard 1.4s ease;
+}
+@keyframes flashCard {
+  0%,
+  100% {
+    box-shadow: none;
+  }
+  30% {
+    box-shadow: 0 0 0 4px rgba(196,98,143,.35);
+  }
+}
+/* Quick Actions size switch */
+
+.home-quick-actions {
+  position: relative;
+}
+.qa-size-toggle {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(143,63,102,.28);
+  background: rgba(255,255,255,.85);
+  color: #7c4a63;
+  font: 700 12px/1 inherit;
+  font-family: inherit;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(143,63,102,.10);
+}
+.qa-size-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+.qa-size-toggle:hover {
+  background: #fff;
+}
+/* 3) Collapsible cards */
+
+.collapse-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(110,128,100,.35);
+  background: rgba(255,255,255,.85);
+  color: #496b50;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  margin-left: 8px;
+  padding: 0;
+  flex: none;
+}
+.collapse-toggle svg {
+  width: 15px;
+  height: 15px;
+  transition: transform .2s;
+}
+.is-collapsible.is-collapsed .collapse-toggle svg {
+  transform: rotate(-90deg);
+}
+.is-collapsible.is-collapsed {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding-bottom: 14px !important;
+}
+.is-collapsible.is-collapsed > :not(.pp-head):not(.wf-head):not(.card-head) {
+  display: none !important;
+}
+.is-collapsible.is-collapsed .pp-nav > button:not(.collapse-toggle) {
+  display: none !important;
+}
+.is-collapsible.is-collapsed .wf-controls > :not(.collapse-toggle) {
+  display: none !important;
+}
+/* make the collapse win over the high-specificity card layout rules */
+
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard.is-collapsed > :not(.wf-head),
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #ppCard.is-collapsed > :not(.pp-head) {
+  display: none !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard.is-collapsed,
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #ppCard.is-collapsed {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+/* ===== style block 62: remove-satisfaction-leaf ===== */
+
+/* Employee Satisfaction: the decorative green sprig was removed. */
+
+html body:not(#z1):not(#z2):not(#z3) #satisfactionCard::before,
+html body:not(#z1):not(#z2):not(#z3) #satisfactionCard::after {
+  display: none !important;
+}
+/* ===== style block 63: action-center-3d-faces ===== */
+
+/* Action Center: employee rows show the employee's 3D portrait instead of the generic user icon. */
+
+html body:not(#z1):not(#z2):not(#z3) .ac-item .ac-icon.ac-face {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  border: 2px solid rgba(110,140,100,.45) !important;
+  box-shadow: 0 3px 8px rgba(60,70,50,.15) !important;
+  font-size: 0 !important;
+}
+html body:not(#z1):not(#z2):not(#z3) .ac-item .ac-icon.ac-face img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  border-radius: 50% !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .action-card .ac-item .ac-icon.ac-face {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  flex: 0 0 42px !important;
+}
+/* ===== style block 64: logout-under-settings ===== */
+
+/* Logout sits directly under Settings (same look as the other menu items). Stack, top to bottom: avatar, Settings, Logout. */
+
+@media (min-width:701px) {
+  html body:not(#z1):not(#z2):not(#z3) .shell > aside.sidebar .side-nav > .nav-item[data-page="settings"] {
+    bottom: calc(var(--gap-bottom,560px) - 33px) !important;
+  }
+  html body:not(#z1):not(#z2):not(#z3) .shell > aside.sidebar .side-nav > .nav-item.logout-item {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: calc(var(--gap-bottom,560px) - 37px - var(--nh,42px)) !important;
+    width: auto !important;
+    margin: 0 12px !important;
+    justify-content: center !important;
+    z-index: 3 !important;
+  }
+  html body:not(#z1):not(#z2):not(#z3) .shell > aside.sidebar .side-foot {
+    bottom: calc(var(--gap-bottom,560px) + var(--nh,42px) - 25px) !important;
+  }
+}
+.nav-item.logout-item:hover {
+  background: rgba(214,110,110,.28) !important;
+}
+@media print {
+  .logout-item {
+    display: none !important;
+  }
+}
+/* ===== Home: Team Pulse card stretches down to the bottom of the Action Center (no empty gap) ===== */
+
+html body:not(#z1):not(#z2):not(#z3):not(#z4) #page-home .layout > .sidebar-col > .card.fill-gap {
+  flex: 1 1 auto !important;
+}
+/* ===== Sidebar stays on screen (sticky) so the avatar, Settings and Logout are always visible at the bottom ===== */
+
+@media (min-width: 701px) {
+  html body:not(#z1):not(#z2):not(#z3) .shell > aside.sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100vh !important;
+    align-self: flex-start !important;
+  }
+  /* body was overflow:hidden, which turned it into a scroll box and stopped the sidebar from sticking; clip hides the overflow without that */
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) {
+    overflow: clip !important;
+  }
+}
+/* ===== Short laptop screens: slimmer menu rows so the avatar, Settings and Logout fit under them without overlapping ===== */
+
+@media (min-width: 701px) and (max-height: 860px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .side-nav {
+    gap: 2px !important;
+  }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .side-nav > .nav-item:not([data-page="settings"]):not(.logout-item) {
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    gap: 1px !important;
+  }
+}
+/* ===== Sidebar flower art: same size as the original design (whole flower cluster), anchored to the bottom of the screen ===== */
+@media (min-width: 701px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .sidebar-botanical {
+    overflow: hidden !important;
+  }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .sidebar-botanical img {
+    position: absolute !important;
+    left: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: min(520px, 62vh) !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: bottom !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 calc(100% - 110px), transparent 100%);
+    mask-image: linear-gradient(to top, #000 0, #000 calc(100% - 110px), transparent 100%);
+  }
+  /* Settings and Logout sit on a soft dark-green pill so the text stays readable on top of the flowers */
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .side-nav > .nav-item[data-page="settings"],
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .side-nav > .nav-item.logout-item {
+    background: rgba(48, 64, 40, .55) !important;
+    border-radius: 14px !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+}
+
+/* ===== Settings: Dashboard Character picker ===== */
+
+#character-settings-card .char-choices {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+#character-settings-card .char-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 128px;
+  padding: 14px 10px 12px;
+  border: 2px solid var(--line, #e4d8cb);
+  border-radius: 18px;
+  background: var(--surface, #fffaf5);
+  color: var(--ink, #34402f);
+  font: 700 14px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+#character-settings-card .char-choice img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 14px rgba(60, 50, 30, .22);
+  border: 3px solid rgba(255, 255, 255, .9);
+}
+#character-settings-card .char-choice:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px rgba(60, 50, 30, .14);
+}
+#character-settings-card .char-choice:focus-visible {
+  outline: 3px solid #d9b45a;
+  outline-offset: 3px;
+}
+#character-settings-card .char-choice.is-selected {
+  border-color: #5f7c55;
+  background: rgba(95, 124, 85, .10);
+  box-shadow: 0 0 0 3px rgba(95, 124, 85, .18);
+}
+#character-settings-card .char-choice.is-selected::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #5f7c55;
+  color: #fff;
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* ===== Sidebar flower art: soft top edge and calmer colours so Settings and Logout stay readable ===== */
+@media (min-width: 701px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .sidebar-botanical { opacity: .62 !important; }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .sidebar-botanical img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 34%, #000 78%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 34%, #000 78%) !important;
+  }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .side-nav > .nav-item[data-page="settings"],
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .side-nav > .nav-item.logout-item {
+    color: #fff !important; text-shadow: 0 1px 3px rgba(30, 45, 24, .85), 0 0 8px rgba(30, 45, 24, .55);
+  }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .side-nav > .nav-item[data-page="settings"] svg,
+  html body:not(#z1):not(#z2):not(#z3):not(#z4) .shell > aside.sidebar .side-nav > .nav-item.logout-item svg {
+    filter: drop-shadow(0 1px 2px rgba(30, 45, 24, .8));
+  }
+}
+
+/* ===== style block 65: sidebar-art-between-flowers ===== */
+/* The supplied floral artwork is used as-is (full rail width, true proportions): the upper cluster (ribbon + leaves) sits right above the
+   Avatar / Settings / Logout stack and the lower cluster (flower) right below it, so the stack is centred between the two flowers on every page.
+   --gap-bottom = stack centre measured from the rail bottom, --nh = menu row height (both set by the sidebar-gap-position script). */
+@media (min-width: 701px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .sidebar-botanical { overflow: hidden !important; opacity: 1 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .sidebar-botanical img {
+    position: absolute !important; left: 0 !important; right: auto !important;
+    width: 100% !important; max-width: 100% !important; height: auto !important;
+    object-fit: cover !important; object-position: center bottom !important;
+  }
+  /* lower flower: glued to the rail bottom, full rail width; its height is the room left under the stack (+ a little behind the Logout pill) so the flower itself is always visible */
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .sidebar-botanical img.botanical-bottom {
+    top: auto !important; bottom: 0 !important;
+    max-height: max(calc(var(--gap-bottom, 300px) - var(--nh, 42px) - 37px - 8px + 45px), 120px) !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px) !important;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14px) !important;
+  }
+  /* upper ribbon + leaves: sits just above the avatar */
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .sidebar-botanical img.botanical-top {
+    top: auto !important;
+    bottom: calc(var(--gap-bottom, 300px) + var(--nh, 42px) + 37px + 6px) !important;
+    max-height: none !important;
+    opacity: .85 !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 46px) !important;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 46px) !important;
+  }
+}
+
+/* menu labels stay readable on top of the ribbon, and short laptop screens get slimmer menu rows so BOTH flowers have room to show */
+@media (min-width: 701px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-nav > .nav-item:not([data-page="settings"]):not(.logout-item):not(.active) span {
+    text-shadow: 0 1px 3px rgba(24, 40, 20, .85), 0 0 6px rgba(24, 40, 20, .5);
+  }
+}
+@media (min-width: 701px) and (max-height: 1000px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-nav > .nav-item:not([data-page="settings"]):not(.logout-item) {
+    height: 33px !important; min-height: 33px !important; max-height: 33px !important;
+  }
+}
+
+/* logo badge above the sidebar name */
+@media (min-width: 701px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-mark {
+    display: grid !important; place-items: center !important; order: -1 !important; flex: none !important;
+    width: 58px !important; height: 58px !important; margin: 4px auto 8px !important;
+    border-radius: 50% !important; background: none !important; border: 0 !important;
+    box-shadow: 0 8px 20px rgba(10, 24, 12, .38), 0 0 0 4px rgba(255, 255, 255, .10) !important;
+  }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-mark img { width: 100% !important; height: 100% !important; border-radius: 50% !important; display: block !important; object-fit: cover !important; }
+        }
+@media (min-width: 701px) and (max-height: 860px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-mark { width: 46px !important; height: 46px !important; margin: 2px auto 4px !important; }
+}
+@media (max-width: 700px) {
+  .sidebar-botanical img.botanical-top { display: none !important; }
+}
+
+/* ===== Documents: search, sort and row actions ===== */
+#page-documents .fc-all-sub{font-size:12px;color:var(--ink-faint);margin:0 0 14px}
+#page-documents .docs-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:8px 0 14px}
+#page-documents .docs-search{position:relative;display:block}
+#page-documents .docs-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--ink-faint);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+#page-documents .docs-search input{width:100%;min-width:0;box-sizing:border-box;padding:12px 14px 12px 42px;border-radius:16px;font-size:13px}
+#page-documents .docs-tabs button{padding:8px 15px;font-size:12px;font-weight:600}
+#page-documents .docs-sort{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px;color:var(--ink-faint)}
+#page-documents .docs-sort select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:9px 14px;font-size:12px;font-family:inherit}
+#page-documents .docs-table{min-width:880px}
+#page-documents .docs-table th,#page-documents .docs-table td{white-space:nowrap}
+#page-documents .docs-th-actions{text-align:right!important}
+#page-documents .docs-actions{display:flex;justify-content:flex-end;gap:8px}
+#page-documents .docs-act{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-soft);cursor:pointer;font-size:15px;line-height:1;display:inline-grid;place-items:center;padding:0}
+#page-documents .docs-act:hover{background:var(--brand-bg);color:var(--brand-dark)}
+#page-documents .docs-foot{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--ink-faint);margin:14px 6px 0;line-height:1.5}
+

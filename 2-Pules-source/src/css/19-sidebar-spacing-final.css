@@ -1,0 +1,47 @@
+/* @file 19-sidebar-spacing-final.css
+   Contents:
+*/
+/* block 6 [id=sidebar-icon-gap] */
+/* Sidebar: equal space between all page names. Taller screens get more room. */
+@media (min-width:701px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav { gap: 28px !important; }
+}
+@media (min-width:701px) and (max-height:1000px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav { gap: 20px !important; }
+}
+@media (min-width:701px) and (max-height:820px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav { gap: 14px !important; }
+}
+
+/* block 7 [id=focus-details-css] */
+.focus-details-btn{background:none;border:0;padding:4px 6px;cursor:pointer;font-family:inherit;z-index:7}
+.focus-details-btn:hover{opacity:1;text-decoration:underline}
+.focus-details-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* block 8 [id=sidebar-no-faint-leaves] */
+/* Hides the faint translucent leaf drawing behind the sidebar flower (all screen sizes). */
+html body:not(#z1):not(#z2):not(#z3) .sidebar::after, html body:not(#z1):not(#z2):not(#z3) .sidebar:after { display:none !important; content:none !important; }
+
+/* block 9 [id=sidebar-mobile-order] */
+/* Phone only: photo, Settings, Logout sit between the two flowers (same order as the laptop). Delete this block to undo. */
+@media (max-width:700px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .sidebar-botanical img.botanical-top { display:block !important; }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-foot { position:absolute !important; top:auto !important; bottom:300px !important; }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav > .nav-item[data-page=settings] { position:absolute !important; top:auto !important; bottom:240px !important; }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav > .nav-item.logout-item { position:absolute !important; top:auto !important; bottom:180px !important; }
+}
+
+/* block 10 [id=sidebar-account-tweaks] */
+/* Laptop: photo, Settings and Logout sit 80px higher, and Settings/Logout lose their translucent boxes (icon + label only). */
+@media (min-width:701px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-foot, html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav > .nav-item[data-page=settings], html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav > .nav-item.logout-item { margin-bottom: 80px !important; }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav > .nav-item[data-page=settings], html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav > .nav-item.logout-item { background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav > .nav-item[data-page=settings]:hover, html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .side-nav > .nav-item.logout-item:hover { background: rgba(255,255,255,.08) !important; }
+}
+
+/* block 11 [id=sidebar-flower-wide] */
+/* Laptop: both flowers a little wider so the ribbon runs out past the green edges (looks like it grows out of the sidebar). */
+@media (min-width:701px) {
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .sidebar-botanical { overflow:hidden !important; }
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .sidebar-botanical img.botanical-top, html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .shell > aside.sidebar .sidebar-botanical img.botanical-bottom { width:118% !important; max-width:none !important; left:-9% !important; height:auto !important; }
+}

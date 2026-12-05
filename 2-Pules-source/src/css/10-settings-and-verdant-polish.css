@@ -1,0 +1,756 @@
+/* @file 10-settings-and-verdant-polish.css
+   Contents:
+   - style block 3: settings-page-styles
+   - style block 4: settings-activity-polish
+   - style block 5: verdant-3d-polish
+   - Verdant 3D pass — visual depth only; existing layout and interactions stay intact.
+   - style block 6: verdant-real-3d-avatars
+   - style block 7: verdant-reference-match-v2
+   - Verdant Home — reference composition: olive, warm ivory, blush and botanical details
+   - style block 8: verdant-home-cleanup-approved
+   - Home cleanup: remove the crowded shortcut row and keep one Analysis tile.
+   - style block 9: verdant-reference-match-2026-11-08
+*/
+/* ===== style block 3: settings-page-styles ===== */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+  margin-top: 20px;
+  align-items: start;
+}
+.settings-card {
+  padding: 22px;
+  min-width: 0;
+}
+.settings-section-head {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+.settings-section-head h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  color: var(--ink,#24332b);
+}
+.settings-section-head p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted,#778078);
+}
+.settings-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--sage-soft,#e9f1e9);
+  color: var(--green,#477a58);
+  font-size: 20px;
+}
+.settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+.settings-fields-2 {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.settings-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted,#68756c);
+  min-width: 0;
+}
+.settings-fields input,
+.settings-fields select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line,#e3e8e1);
+  border-radius: 10px;
+  background: var(--surface,#fff);
+  color: var(--ink,#24332b);
+  font: inherit;
+  font-weight: 500;
+  outline: none;
+}
+.settings-fields input:focus,
+.settings-fields select:focus {
+  border-color: var(--green,#477a58);
+  box-shadow: 0 0 0 3px rgba(71,122,88,.12);
+}
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.settings-save {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  background: var(--green,#477a58);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform .15s,opacity .15s;
+}
+.settings-save:hover {
+  opacity: .9;
+  transform: translateY(-1px);
+}
+.settings-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line,#edf0eb);
+}
+.settings-option strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink,#24332b);
+  font-weight: 650;
+}
+.settings-option small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--ink-muted,#7b857d);
+  line-height: 1.45;
+}
+.settings-switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 24px;
+}
+.settings-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.settings-switch span {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: #cbd2cb;
+  cursor: pointer;
+  transition: .2s;
+}
+.settings-switch span:before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0002;
+  transition: .2s;
+}
+.settings-switch input:checked+span {
+  background: var(--green,#477a58);
+}
+.settings-switch input:checked+span:before {
+  transform: translateX(18px);
+}
+.settings-switch input:focus-visible+span {
+  outline: 3px solid rgba(71,122,88,.25);
+  outline-offset: 2px;
+}
+.settings-activity-card {
+  grid-column: 1/-1;
+}
+.settings-muted,
+.settings-empty {
+  font-size: 12px;
+  color: var(--ink-muted,#7b857d);
+}
+.settings-empty {
+  padding: 12px 0;
+}
+.compact-tables .attendance-table td,
+.compact-tables .attendance-table th {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+@media(max-width:900px) {
+  .settings-layout {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .settings-activity-card {
+    grid-column: auto;
+  }
+}
+@media(max-width:480px) {
+  .settings-card {
+    padding: 16px;
+  }
+  .settings-fields,
+  .settings-fields-2 {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .settings-section-head {
+    margin-bottom: 18px;
+  }
+  .settings-actions .settings-save {
+    width: 100%;
+  }
+}
+/* Laptop home viewport: keep the dashboard inside the visible screen without page scrolling. */
+
+@media (min-width: 1000px) and (min-height: 650px) and (orientation: landscape) {
+  body.home-view {
+    overflow: hidden !important;
+  }
+  body.home-view .shell {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  body.home-view #page-home {
+    min-height: 0 !important;
+  }
+}
+/* Keep page descriptions in the top bar only, so subtitles are not repeated on every page. */
+
+.page-head .page-sub {
+  display: none !important;
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 4: settings-activity-polish ===== */
+
+#activityLogList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 10px;
+}
+#activityLogList .activity-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--line,#edf0eb);
+  font-size: 12px;
+  line-height: 1.45;
+}
+#activityLogList .activity-row .ic {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--sage-soft,#e9f1e9);
+  font-size: 15px;
+}
+#activityLogList .activity-row .time {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted,#7b857d);
+}
+#activityLogList .activity-row:last-child {
+  border-bottom: 0;
+}
+#focusCountdown {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+.focus-ring-sub {
+  font-variant-numeric: tabular-nums;
+}
+@media(max-width:560px) {
+  #activityLogList .activity-row {
+    grid-template-columns: 28px minmax(0,1fr);
+    gap: 9px;
+  }
+  #activityLogList .activity-row .time {
+    grid-column: 2;
+    margin-left: 0;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 5: verdant-3d-polish ===== */
+
+/* Verdant 3D pass — visual depth only; existing layout and interactions stay intact. */
+
+.emp-avatar,
+.emp-card-avatar,
+.emp-row-avatar,
+.sched-emp-avatar,
+.org-node-avatar,
+.perf-avatar,
+.roster-avatar,
+.leave-avatar,
+.person-avatar,
+.detail-avatar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(255,255,255,.78),inset 0 -3px 6px rgba(31,63,45,.16),0 5px 12px rgba(43,75,51,.16) !important;
+  border: 1px solid rgba(255,255,255,.72);
+}
+.emp-avatar svg,
+.emp-card-avatar svg,
+.emp-row-avatar svg,
+.sched-emp-avatar svg,
+.org-node-avatar svg,
+.perf-avatar svg,
+.roster-avatar svg,
+.leave-avatar svg,
+.person-avatar svg,
+.detail-avatar svg {
+  filter: drop-shadow(0 2px 2px rgba(35,58,42,.18));
+}
+.recruit-hero-person img,
+.pp-portrait {
+  filter: drop-shadow(0 12px 12px rgba(44,72,48,.20));
+  transform: translateZ(0);
+  transition: transform .25s ease,filter .25s ease;
+}
+.recruit-hero-person img:hover,
+.pp-portrait:hover {
+  transform: translateY(-3px) scale(1.025);
+  filter: drop-shadow(0 16px 15px rgba(44,72,48,.24));
+}
+.focus-ring-wrap svg,
+.wf-donut-btn svg {
+  filter: drop-shadow(0 4px 5px rgba(47,82,55,.16));
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 6: verdant-real-3d-avatars ===== */
+
+.emp-avatar,
+.emp-card-avatar,
+.emp-row-avatar,
+.sched-emp-avatar,
+.org-node-avatar,
+.perf-avatar,
+.roster-avatar,
+.leave-avatar,
+.person-avatar,
+.detail-avatar {
+  overflow: hidden !important;
+  background: #e8eee8 !important;
+}
+.emp-avatar img,
+.emp-card-avatar img,
+.emp-row-avatar img,
+.sched-emp-avatar img,
+.org-node-avatar img,
+.perf-avatar img,
+.roster-avatar img,
+.leave-avatar img,
+.person-avatar img,
+.detail-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  display: block !important;
+  border-radius: inherit !important;
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 7: verdant-reference-match-v2 ===== */
+
+/* Verdant Home — reference composition: olive, warm ivory, blush and botanical details */
+
+:root {
+  --brand-strong: #46543b !important;
+  --text: #40382f !important;
+}
+.sidebar:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sidebar-botanical svg {
+  width: 100%;
+  height: 100%;
+}
+.sidebar .nav-item {
+  position: relative;
+  z-index: 1;
+  transition: background .2s,transform .2s;
+}
+.sidebar .nav-item:hover {
+  transform: translateX(2px);
+}
+.hero-banner {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  min-height: 180px !important;
+}
+.hero-banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(255,255,255,.16),transparent 45%,rgba(255,255,255,.18));
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-banner .hb-text {
+  position: relative;
+  z-index: 2;
+}
+.hero-banner .hb-title {
+  font-weight: 750 !important;
+  letter-spacing: -.035em;
+}
+.hero-banner .hb-date {
+  background: rgba(255,250,244,.78) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 12px rgba(97,75,57,.08) !important;
+}
+.hero-banner .hb-wx {
+  background: linear-gradient(135deg,rgba(255,248,241,.96),rgba(239,218,208,.9)) !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 20px rgba(106,76,60,.12) !important;
+}
+.hero-floral-art {
+  position: absolute;
+  right: 18%;
+  bottom: -16px;
+  width: 220px;
+  height: 180px;
+  opacity: .78;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 6px 8px rgba(97,76,52,.12));
+}
+.hero-floral-art svg {
+  width: 100%;
+  height: 100%;
+}
+.hero-banner .hb-leaves {
+  opacity: .18 !important;
+}
+#page-home .focus-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1.2fr 1fr !important;
+  gap: 14px !important;
+  margin: 12px 0 14px !important;
+}
+#page-home .focus-row>.card {
+  min-width: 0 !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(255,255,255,.92) !important;
+}
+#page-home .focus-card {
+  position: relative !important;
+  overflow: hidden !important;
+}
+#page-home .focus-card:after {
+  content: "";
+  position: absolute;
+  left: -24px;
+  bottom: -36px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  opacity: .55;
+  pointer-events: none;
+}
+#page-home .home-quick-actions .qa-btn:hover {
+  background: linear-gradient(145deg,#fffdf9,#f2dcd5) !important;
+}
+#page-home .home-quick-actions .qa-btn[style*="grid-column"] {
+  grid-column: auto !important;
+}
+#page-home .layout .card {
+  background: linear-gradient(145deg,#fffaf5,#f4e8df) !important;
+  border: 1px solid rgba(255,255,255,.88) !important;
+  border-radius: 21px !important;
+  box-shadow: 0 6px 18px rgba(101,76,59,.085),inset 0 1px rgba(255,255,255,.85) !important;
+  color: #463d34 !important;
+}
+#page-home .layout .card-title {
+  color: #463d34 !important;
+}
+#page-home .layout .card-sub {
+  color: #8b796e !important;
+}
+#page-home .layout .ac-btn,
+#page-home .layout button:not(.nav-item) {
+  border-radius: 14px;
+}
+#page-home .people-card {
+  background: linear-gradient(110deg,#f2e3d9,#fff9f3 55%,#eadbd1) !important;
+}
+#page-home .roster-chip.active,
+#page-home .roster-chips .active {
+  background: #a4a681 !important;
+  color: #fff !important;
+}
+#page-home .focus-start-btn {
+  background: linear-gradient(135deg,#71835b,#4c6143) !important;
+  color: white !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 12px rgba(69,85,54,.2) !important;
+}
+@media(max-width:1050px) {
+  #page-home .focus-row {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  #page-home .focus-row .satisfaction-card {
+    grid-column: 1/-1;
+  }
+  #page-home .home-quick-actions .qa-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media(max-width:620px) {
+  #page-home .focus-row {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-floral-art {
+    right: 2%;
+    width: 140px;
+    opacity: .42;
+  }
+  .sidebar-botanical {
+    opacity: .25;
+  }
+  #page-home .home-quick-actions .qa-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 8: verdant-home-cleanup-approved ===== */
+
+/* Home cleanup: remove the crowded shortcut row and keep one Analysis tile. */
+
+#page-home .project-overview-card .card-head {
+  align-items: center !important;
+}
+#page-home .project-overview-card .card-head .card-title {
+  font-size: 15px !important;
+}
+#page-home .project-overview-card .project-view-tabs {
+  margin-top: 8px !important;
+}
+@media(max-width:700px) {
+  #page-home .pp-analysis-shortcut {
+    min-height: 76px !important;
+    padding: 11px 13px !important;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 9: verdant-reference-match-2026-11-08 ===== */
+
+/* Reference-match: warm blush/cream cards, generous 3D shortcuts, coordinated project tiles.
+   Scoped to Home only; existing content, controls, navigation and behavior stay intact. */
+
+#page-home .home-quick-actions {
+  width: 100% !important;
+  padding: 15px 17px 17px !important;
+  margin: 0 0 14px !important;
+  border-radius: 23px !important;
+  border: 1px solid rgba(255,255,255,.94) !important;
+}
+#page-home .home-quick-actions .card-head {
+  margin-bottom: 11px !important;
+}
+#page-home .home-quick-actions .card-title {
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  color: #493832 !important;
+}
+#page-home .home-quick-actions .card-sub {
+  font-size: 10px !important;
+  color: #927b72 !important;
+}
+#page-home .home-quick-actions .qa-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: 10px !important;
+}
+#page-home .home-quick-actions .qa-btn {
+  min-width: 0 !important;
+  min-height: 86px !important;
+  height: 86px !important;
+  display: flex !important;
+  padding: 8px 7px !important;
+  border-radius: 16px !important;
+  border: 1px solid #ead4cb !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+  transition: transform .18s ease,box-shadow .18s ease,border-color .18s ease !important;
+}
+#page-home .home-quick-actions .qa-btn:hover {
+  transform: translateY(-2px) !important;
+}
+#page-home .home-quick-actions .qa-icon {
+  width: 54px !important;
+  height: 48px !important;
+  flex: 0 0 48px !important;
+  display: grid !important;
+  place-items: center !important;
+  background: transparent !important;
+  border-radius: 12px !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 4px 4px rgba(68,66,47,.18)) !important;
+}
+#page-home .home-quick-actions .qa-3d-svg {
+  display: block !important;
+  width: 54px !important;
+  height: 54px !important;
+  max-width: none !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 2px 1px rgba(70,61,48,.18)) !important;
+}
+/* Documentation uses the same visual footprint as the folder and people icons. */
+
+#page-home .home-quick-actions .qa-btn:last-child .qa-icon {
+  width: 54px !important;
+  height: 48px !important;
+}
+/* Project Overview shares the same soft blush palette and card proportions. */
+
+#page-home .project-overview-card {
+  padding: 15px !important;
+  border-radius: 21px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.94) !important;
+}
+#page-home .project-overview-card .card-title {
+  font-size: 16px !important;
+  color: #493832 !important;
+  font-weight: 750 !important;
+}
+#page-home .project-overview-card .card-sub {
+  font-size: 10px !important;
+  color: #927b72 !important;
+}
+#page-home .project-overview-card .project-view-tabs {
+  border-bottom: 1px solid #e8d1c8 !important;
+}
+#page-home .project-overview-card .project-view-tab {
+  font-size: 10px !important;
+}
+#page-home .project-gallery-grid {
+  gap: 9px !important;
+}
+#page-home .gallery-project-card {
+  border: 1px solid #ead5cc !important;
+  border-radius: 14px !important;
+}
+#page-home .gallery-project-visual {
+  height: 62px !important;
+}
+#page-home .gallery-project-visual span {
+  font-size: 31px !important;
+}
+#page-home .gallery-project-info {
+  padding: 7px 8px 8px !important;
+  gap: 3px !important;
+}
+#page-home .gallery-project-info strong {
+  font-size: 10px !important;
+}
+#page-home .gallery-project-info small {
+  font-size: 8px !important;
+}
+#page-home .gallery-status {
+  border-radius: 7px !important;
+  padding: 3px 6px !important;
+  font-size: 8px !important;
+}
+/* Keep the alternate Projects view visually consistent too. */
+
+#page-home .project-overview-card .proj-grid {
+  gap: 9px !important;
+}
+#page-home .project-overview-card .proj-card {
+  border-radius: 14px !important;
+  border: 1px solid #ead5cc !important;
+  background: linear-gradient(145deg,#fffaf6,#f3e2da) !important;
+  box-shadow: 0 3px 9px rgba(112,77,67,.08) !important;
+}
+#page-home .project-overview-card .proj-thumb {
+  border-radius: 12px 12px 0 0 !important;
+  background: linear-gradient(135deg,#f1e2dc,#e8d8d2) !important;
+}
+@media(max-width:900px) {
+  #page-home .home-quick-actions .qa-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  #page-home .home-quick-actions .qa-btn {
+    min-height: 84px !important;
+    height: 84px !important;
+  }
+}
+@media(max-width:620px) {
+  #page-home .home-quick-actions {
+    padding: 12px !important;
+  }
+  #page-home .home-quick-actions .qa-grid {
+    gap: 8px !important;
+  }
+  #page-home .home-quick-actions .qa-btn {
+    font-size: 11px !important;
+    min-height: 80px !important;
+    height: 80px !important;
+  }
+  #page-home .home-quick-actions .qa-icon {
+    width: 48px !important;
+    height: 43px !important;
+    flex-basis: 43px !important;
+  }
+  #page-home .home-quick-actions .qa-3d-svg {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  #page-home .project-gallery-grid {
+    height: 220px !important;
+    gap: 7px !important;
+  }
+  #page-home .gallery-project-visual {
+    height: 52px !important;
+  }
+  #page-home .gallery-project-info strong {
+    font-size: 9px !important;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+

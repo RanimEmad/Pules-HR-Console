@@ -1,0 +1,1809 @@
+/* RULES REMOVED BY THE CLEAN-UP — nothing was lost.
+   Every rule below needs a class/id that does not exist anywhere in dashboard.html or the JS files,
+   so it could never match an element. Kept here only as a record (this file is NOT loaded). */
+
+/* from 01-base-variables-and-page-widgets.css (original line 20) */
+.greet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 457) */
+.org-children {
+  gap: 28px;
+  padding-top: 28px;
+  position: relative;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 468) */
+.org-children .org-node-wrap::before {
+  content: '';
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 477) */
+.org-children::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 485) */
+.org-row-line {
+  position: relative;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 848) */
+.perf-score {
+  margin-left: auto;
+  font: 800 18px Inter,sans-serif;
+  color: var(--brand-dark);
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 935) */
+.prod-score-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 940) */
+.prod-score-arc-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex: none;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 946) */
+.prod-score-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 22px Inter,sans-serif;
+  color: var(--ink);
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 955) */
+.prod-score-side {
+  flex: 1;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 958) */
+.prod-score-label {
+  font: 600 11.5px Inter,sans-serif;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 963) */
+.prod-score-trend {
+  font: 700 11px Inter,sans-serif;
+  color: var(--brand-dark);
+  margin-top: 4px;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 968) */
+.motivation-quote {
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  padding-top: 6px;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 1133) */
+.greet-leaf {
+  opacity: .6;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 1138) */
+.greet-title {
+  font-family: 'Playfair Display',serif;
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 1145) */
+.greet-sub {
+  font: 500 13px Inter,sans-serif;
+  color: var(--muted);
+  max-width: 360px;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 1159) */
+.date-dow {
+  font: 600 11px Inter,sans-serif;
+  color: var(--muted);
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 1163) */
+.date-day {
+  font: 800 28px Inter,sans-serif;
+  color: var(--brand-dark);
+  line-height: 1.1;
+}
+
+/* from 01-base-variables-and-page-widgets.css (original line 1168) */
+.date-my {
+  font: 600 11px Inter,sans-serif;
+  color: var(--muted);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 90) */
+.admin-chip {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 97) */
+.admin-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 108) */
+.admin-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 112) */
+.admin-role {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 138) */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 144) */
+.kpi-cell {
+  border-radius: var(--radius-m);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 157) */
+.kpi-cell::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  right: -28px;
+  bottom: -28px;
+  background: rgba(255,255,255,.28);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 167) */
+.kpi-cell-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 188) */
+.kpi-caption {
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  margin-top: 1px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 193) */
+.kpi-ring {
+  --pct: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: none;
+  background: conic-gradient( var(--ring-color) calc(var(--pct)*1%), rgba(18,24,43,.1) 0 );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 204) */
+.kpi-ring::after {
+  content: attr(data-pct)"%";
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 217) */
+.biz-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 227) */
+.biz-sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 350) */
+.flow-employee-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 354) */
+.flow-meta {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 392) */
+.flow-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 8px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 397) */
+.flow-week-card {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 405) */
+.flow-week-card:hover {
+  background: var(--surface-2);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 408) */
+.flow-week-card.today {
+  border-color: var(--brand);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 411) */
+.flow-week-dow {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 417) */
+.flow-week-date {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 3px 0 6px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 422) */
+.flow-week-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin: 0 auto 4px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 428) */
+.flow-week-label {
+  font-size: 9.5px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 433) */
+.flow-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 6px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 438) */
+.flow-month-dow {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 446) */
+.flow-month-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: border-color .15s, background .15s;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 460) */
+.flow-month-cell:hover {
+  background: var(--surface-2);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 463) */
+.flow-month-cell.pad {
+  visibility: hidden;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 466) */
+.flow-month-cell.today {
+  border-color: var(--brand);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 469) */
+.flow-month-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 618) */
+.listing-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 630) */
+.filter-chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 100px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background .15s;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 641) */
+.filter-chip:hover {
+  background: var(--surface-2);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 644) */
+.filter-chip.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 667) */
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(230px,1fr));
+  gap: 16px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 672) */
+.company-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform .15s, box-shadow .15s;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 683) */
+.company-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(18,24,43,.05), 0 14px 34px rgba(18,24,43,.09);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 687) */
+.company-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 692) */
+.company-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  flex: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 704) */
+.company-name {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 708) */
+.company-sector {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin-top: 1px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 713) */
+.company-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 733) */
+.company-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 742) */
+.company-meta strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 746) */
+.company-extra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 756) */
+.company-extra strong {
+  color: var(--ink);
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 761) */
+.company-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 18px;
+  display: none;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 770) */
+.company-form.open {
+  display: block;
+}
+
+/* from 02-shell-main-cards-home-grid.css (original line 804) */
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 100px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 237) */
+.emp-pager {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 243) */
+.emp-pager button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 254) */
+.emp-pager button.active {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 303) */
+.wizard-close {
+  border: 0;
+  background: var(--surface-2);
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--ink-faint);
+  cursor: pointer;
+  font-size: 15px;
+  flex: none;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 684) */
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,13,24,.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 520;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 695) */
+.detail-overlay.open {
+  display: flex;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 698) */
+.detail-modal {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  box-shadow: 0 30px 70px rgba(18,24,43,.4);
+  width: min(420px,100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 707) */
+.detail-close {
+  float: right;
+  border: 0;
+  background: var(--surface-2);
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--ink-faint);
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 829) */
+.profile-modal {
+  width: min(480px,100%);
+  padding: 0 22px 22px;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 833) */
+.profile-banner {
+  height: 64px;
+  margin: 0 -22px 0;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  background: linear-gradient(120deg,var(--brand),var(--brand-dark));
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 839) */
+.profile-modal .detail-close {
+  position: relative;
+  top: 14px;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 843) */
+.profile-modal .detail-head {
+  margin-top: -30px;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 846) */
+.profile-modal .detail-avatar {
+  border: 3px solid var(--surface);
+  box-shadow: 0 4px 12px rgba(15,92,61,.25);
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 850) */
+.profile-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 856) */
+.profile-tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 9px 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color .15s,border-color .15s;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 868) */
+.profile-tab-btn:hover {
+  color: var(--ink-soft);
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 871) */
+.profile-tab-btn.active {
+  color: var(--brand-dark);
+  border-bottom-color: var(--brand);
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 875) */
+.profile-panel {
+  display: none;
+}
+
+/* from 03-employees-page-wizard-profile.css (original line 878) */
+.profile-panel.active {
+  display: block;
+}
+
+/* from 04-reports-notifications-toast-dataflow.css (original line 440) */
+.sankey-card {
+  padding: 14px 14px 6px;
+}
+
+/* from 04-reports-notifications-toast-dataflow.css (original line 443) */
+.sankey-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* from 04-reports-notifications-toast-dataflow.css (original line 451) */
+.sankey-kpis {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* from 04-reports-notifications-toast-dataflow.css (original line 488) */
+.sankey-wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 11) */
+.skills-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 11px;
+  flex: none;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 19) */
+.skills-toggle-btn {
+  border: 0;
+  background: transparent;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 30) */
+.skills-toggle-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(18,24,43,.1);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 35) */
+.radar-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 39) */
+.radar-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 267) */
+.action-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 273) */
+.action-tab {
+  font: 600 11.5px Inter,sans-serif;
+  padding: 5px 11px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 282) */
+.action-tab.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 287) */
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 292) */
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: .15s;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 303) */
+.action-item:hover {
+  border-color: var(--amber);
+  transform: translateX(2px);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 307) */
+.action-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 313) */
+.action-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 317) */
+.action-title {
+  font: 600 12.5px Inter,sans-serif;
+  color: var(--ink);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 321) */
+.action-sub {
+  font: 500 11px Inter,sans-serif;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 326) */
+.action-dept-pill {
+  font: 700 10px Inter,sans-serif;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(214,158,46,.14);
+  color: #92620a;
+  flex: none;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 594) */
+.proj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 793) */
+.donut-body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 4px 4px 6px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 800) */
+.donut-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 813) */
+.donut-center-value {
+  font: 800 15px Inter,sans-serif;
+  color: var(--ink);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 817) */
+.donut-center-label {
+  font: 600 8px Inter,sans-serif;
+  color: var(--muted);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 821) */
+.donut-legend {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 828) */
+.donut-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 12px Inter,sans-serif;
+  color: var(--ink);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 835) */
+.donut-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 841) */
+.donut-legend-row span.pct {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1020) */
+.insight-filter {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font: 600 10px Inter,sans-serif;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1028) */
+.insight-chart-wrap {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 150px;
+  gap: 10px;
+  align-items: center;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1034) */
+.insight-chart {
+  width: 100%;
+  height: 160px;
+  overflow: visible;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1039) */
+.insight-grid path {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  fill: none;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1045) */
+.insight-area {
+  fill: url(#insightFill);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1048) */
+.insight-line {
+  fill: none;
+  stroke: #496B50;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1054) */
+.insight-point {
+  fill: #496B50;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1059) */
+.insight-bubble {
+  fill: #496B50;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1062) */
+.insight-chart text {
+  font: 700 10px Inter,sans-serif;
+  fill: #fff;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1066) */
+.insight-axis text {
+  fill: var(--muted);
+  font-size: 9px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1070) */
+.insight-side-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1076) */
+.insight-donut {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: conic-gradient(#496B50 0 92%,#B4863C 92% 100%);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1085) */
+.insight-donut:after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1092) */
+.insight-donut span {
+  position: relative;
+  z-index: 1;
+  font: 800 18px Inter,sans-serif;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1099) */
+.insight-donut small {
+  display: block;
+  font: 600 9px Inter,sans-serif;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1105) */
+.insight-legend {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 600 9px Inter,sans-serif;
+  color: var(--muted);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1113) */
+.insight-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1118) */
+.insight-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1124) */
+.insight-legend i.present {
+  background: #6E7B4E;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1127) */
+.insight-legend i.absent {
+  background: #B4863C;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1130) */
+.insight-legend i.late {
+  background: #B5654F;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1133) */
+.insight-legend b {
+  margin-left: auto;
+  color: var(--ink);
+  font-size: 8px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1138) */
+.people-grid {
+  display: grid;
+  grid-template-columns: 1.45fr repeat(3,1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1144) */
+.person-feature,
+.person-mini {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1155) */
+.person-feature {
+  position: relative;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1158) */
+.person-feature b,
+.person-mini b {
+  font: 700 10px Inter,sans-serif;
+  color: var(--ink);
+  display: block;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1164) */
+.person-feature small,
+.person-mini small {
+  font: 600 8px Inter,sans-serif;
+  color: var(--muted);
+  display: block;
+  margin-top: 2px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1171) */
+.person-feature em {
+  font: 500 8px Inter,sans-serif;
+  color: var(--muted);
+  display: block;
+  margin-top: 6px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1177) */
+.person-feature>span {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  font: 700 8px Inter,sans-serif;
+  color: var(--brand-dark);
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1184) */
+.person-mini {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1189) */
+.person-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#496B50,#D6C6E5);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 800 9px Inter,sans-serif;
+  flex: none;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1200) */
+.person-avatar.large {
+  width: 48px;
+  height: 48px;
+  font-size: 13px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1889) */
+body.home-view #page-home .insight-chart-wrap {
+  margin-top: 2px !important;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 1892) */
+body.home-view #page-home .people-grid {
+  margin-top: 3px !important;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 2193) */
+.admin-chip {
+  gap: 7px !important;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 2210) */
+body.home-view #page-home .greet-row {
+  background: #eee4f2 !important;
+  background-image: none !important;
+  box-shadow: 0 6px 18px rgba(104,82,65,.08) !important;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 2215) */
+body.home-view #page-home .greet-leaf {
+  opacity: .55 !important;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 2511) */
+.satisfaction-leaf-art {
+  position: absolute;
+  right: 7px;
+  bottom: -10px;
+  width: 48px;
+  height: 76px;
+  opacity: .72;
+  pointer-events: none;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 2944) */
+.hero-weather-card {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .2s ease,background .2s ease,box-shadow .2s ease;
+  font-family: Inter,sans-serif;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 2957) */
+.hero-weather-card:hover,
+.hero-weather-card:focus-visible {
+  outline: none;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 2992) */
+.hero-weather-card.is-open .weather-forecast {
+  display: block;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 3015) */
+.hero-weather-card {
+  right: 22px;
+  width: 194px;
+  min-height: 0;
+  padding: 4px 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  grid-template-columns: 42px 1fr;
+  column-gap: 9px;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 3027) */
+.hero-weather-card:before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(195,164,222,.28),rgba(238,228,242,0) 70%);
+  z-index: -1;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 3039) */
+.hero-weather-card:hover,
+.hero-weather-card:focus-visible {
+  transform: translateY(-50%);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* from 05-skills-radar-dark-mode-responsive.css (original line 3070) */
+.hero-weather-card.is-open {
+  width: 214px;
+  background: transparent !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 15) */
+body.home-view #page-home .greet-row {
+  transition: background .45s ease,background-color .45s ease !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 18) */
+body.home-view #page-home .greet-row.weather-sunny {
+  background: #eee4f2 !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 21) */
+body.home-view #page-home .greet-row.weather-cloudy {
+  background: #e8e8ef !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 24) */
+body.home-view #page-home .greet-row.weather-rainy {
+  background: #e1e5f1 !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 27) */
+body.home-view #page-home .greet-row.weather-night {
+  background: #dcd7e9 !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 33) */
+body.home-view #page-home .hero-weather-card.is-open .weather-forecast {
+  display: block;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 36) */
+body.home-view #page-home .greet-row.weather-cloudy .weather-flower {
+  filter: grayscale(.25) saturate(.7) opacity(.82);
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 39) */
+body.home-view #page-home .greet-row.weather-rainy .weather-flower {
+  filter: hue-rotate(18deg) saturate(.72) opacity(.78);
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 42) */
+body.home-view #page-home .greet-row.weather-night .weather-flower {
+  filter: brightness(.75) saturate(.7) opacity(.75);
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 47) */
+body.home-view #page-home .greet-row.weather-sunny {
+  background-image: url('weather-sunny.svg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 52) */
+body.home-view #page-home .greet-row.weather-cloudy {
+  background-image: url('weather-cloudy.svg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 57) */
+body.home-view #page-home .greet-row.weather-rainy {
+  background-image: url('weather-rainy.svg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 62) */
+body.home-view #page-home .greet-row.weather-night {
+  background-image: url('weather-night.svg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 81) */
+body.home-view #page-home .hero-weather-card.is-open {
+  width: 188px;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 84) */
+body.home-view #page-home .hero-weather-card.is-open .weather-range {
+  display: block !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 87) */
+body.home-view #page-home .greet-row.weather-night .hero-weather-card {
+  color: #fff;
+  background: rgba(39,28,63,.28) !important;
+  border-color: rgba(255,255,255,.32) !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 92) */
+body.home-view #page-home .greet-row.weather-night .weather-main strong,
+body.home-view #page-home .greet-row.weather-night .weather-state {
+  color: #fff !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 96) */
+body.home-view #page-home .greet-row.weather-night .weather-forecast,
+body.home-view #page-home .greet-row.weather-night .weather-range {
+  color: #eee5fa !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 149) */
+body.home-view #page-home .satisfaction-card .satisfaction-leaf-art {
+  filter: hue-rotate(8deg) saturate(.85) !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 205) */
+.admin-chip {
+  padding: 6px 12px 6px 6px !important;
+  border-radius: 18px !important;
+}
+
+/* from 06-home-top-area-and-detail-dialogs.css (original line 209) */
+.admin-chev {
+  color: var(--ink-soft);
+  flex: none;
+  margin-left: 4px;
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 336) */
+.insight-chart {
+  filter: drop-shadow(0 4px 4px rgba(47,82,55,.13));
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 339) */
+.insight-line {
+  filter: drop-shadow(0 2px 2px rgba(45,85,54,.22));
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 342) */
+.insight-point {
+  filter: drop-shadow(0 2px 2px rgba(45,85,54,.22));
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 345) */
+.insight-donut {
+  filter: drop-shadow(0 7px 9px rgba(47,82,55,.16));
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 352) */
+.pp-shortcut-art {
+  filter: drop-shadow(0 3px 3px rgba(47,82,55,.20));
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 571) */
+#page-home .pp-shortcuts-clean {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 577) */
+#page-home .pp-analysis-shortcut {
+  min-height: 88px !important;
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: 42px 1fr 18px !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 588) */
+#page-home .pp-analysis-shortcut .pp-shortcut-art {
+  grid-row: 1 / span 2 !important;
+  width: 42px !important;
+  height: 42px !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 20px !important;
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 596) */
+#page-home .pp-analysis-shortcut strong {
+  font-size: 13px !important;
+  align-self: end !important;
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 600) */
+#page-home .pp-analysis-shortcut small {
+  font-size: 10px !important;
+  align-self: start !important;
+}
+
+/* from 10-settings-and-verdant-polish.css (original line 604) */
+#page-home .pp-analysis-shortcut i {
+  grid-column: 3 !important;
+  grid-row: 1 / span 2 !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 43) */
+.project-sprite-icon {
+  display: block !important;
+  width: 104px !important;
+  height: 92px !important;
+  max-width: 82% !important;
+  background-image: url("../assets/e8570fc7dd.png") !important;
+  background-repeat: no-repeat !important;
+  background-size: 400% 300% !important;
+  filter: drop-shadow(0 7px 7px rgba(55,70,49,.16)) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 56) */
+.project-sprite-icon.folder {
+  background-position: 0% 0% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 59) */
+.project-sprite-icon.design {
+  background-position: 33.333% 0% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 62) */
+.project-sprite-icon.team {
+  background-position: 66.666% 0% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 65) */
+.project-sprite-icon.calendar {
+  background-position: 100% 0% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 68) */
+.project-sprite-icon.analytics {
+  background-position: 0% 50% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 71) */
+.project-sprite-icon.checklist {
+  background-position: 33.333% 50% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 74) */
+.project-sprite-icon.rocket {
+  background-position: 66.666% 50% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 77) */
+.project-sprite-icon.code,
+.project-sprite-icon.laptop {
+  background-position: 100% 50% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 81) */
+.project-sprite-icon.document {
+  background-position: 66.666% 100% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 84) */
+.project-sprite-icon.gear {
+  background-position: 33.333% 100% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 87) */
+.project-sprite-icon.target {
+  background-position: 100% 100% !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 94) */
+#page-projects .project-sprite-icon {
+  width: 126px !important;
+  height: 108px !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 103) */
+#page-home .project-overview-card .project-sprite-icon {
+  width: 112px !important;
+  height: 88px !important;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 544) */
+.docs-summary {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin: 4px 0 20px;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 550) */
+.docs-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 556) */
+.docs-summary-card span {
+  font-size: 10px;
+  color: var(--ink-faint);
+}
+
+/* from 12-project-icons-recruitment-documents.css (original line 560) */
+.docs-summary-card strong {
+  display: block;
+  font-size: 23px;
+  margin-top: 5px;
+  color: var(--ink);
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 46) */
+.pp-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 52) */
+.pp-shortcut {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  padding: 12px 11px 10px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(145deg,var(--surface),var(--surface-2));
+  color: var(--ink);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(74,65,48,.07);
+  transition: transform .18s,box-shadow .18s;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 70) */
+.pp-shortcut:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 22px rgba(74,65,48,.12);
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 74) */
+.pp-shortcut-art {
+  height: 38px;
+  width: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 84) */
+.pp-shortcut strong {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 88) */
+.pp-shortcut small {
+  font-size: 9px;
+  color: var(--ink-faint);
+  line-height: 1.3;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 93) */
+.pp-shortcut i {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 351) */
+.pp-shortcut-art {
+  background: #E2EBDD !important;
+  color: #3F6047 !important;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 355) */
+.pp-shortcut i {
+  background: #66866B !important;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 573) */
+.admin-avatar {
+  background: linear-gradient(145deg,#66866b,#31583d) !important;
+}
+
+/* from 13-verdant-3d-team-and-botanical.css (original line 832) */
+#page-home .quick-actions-card .card-title {
+  color: #46543b !important;
+}
+
+/* from 16-attendance-and-weather-panel-finals.css (original line 632) */
+body.home-view #page-home .greet-row {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* from 16-attendance-and-weather-panel-finals.css (original line 636) */
+body.home-view #page-home .hero-weather-card {
+  right: 0 !important;
+  left: auto !important;
+  width: 190px !important;
+  min-height: 0 !important;
+  padding: 4px 0 4px 8px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) 58px !important;
+  column-gap: 8px !important;
+  align-items: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--ink) !important;
+}
+
+/* from 16-attendance-and-weather-panel-finals.css (original line 654) */
+body.home-view #page-home .hero-weather-card .weather-flower {
+  grid-column: 2 !important;
+  grid-row: 1 / span 2 !important;
+  justify-self: end !important;
+  width: 58px !important;
+  height: 76px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 3px 5px rgba(90,70,90,.14)) !important;
+}
+
+/* from 16-attendance-and-weather-panel-finals.css (original line 663) */
+body.home-view #page-home .hero-weather-card .weather-main,
+body.home-view #page-home .hero-weather-card .weather-state,
+body.home-view #page-home .hero-weather-card .weather-range {
+  grid-column: 1 !important;
+  text-align: right !important;
+}
+
+/* from 16-attendance-and-weather-panel-finals.css (original line 669) */
+body.home-view #page-home .hero-weather-card .weather-main {
+  justify-content: flex-end !important;
+}
+
+/* from 16-attendance-and-weather-panel-finals.css (original line 672) */
+body.home-view #page-home .hero-weather-card .weather-forecast {
+  grid-column: 1 / -1 !important;
+  text-align: right !important;
+}
+
+/* from 16-attendance-and-weather-panel-finals.css (original line 676) */
+body.home-view #page-home .hero-weather-card:before {
+  display: none !important;
+}
+
+/* from 16-attendance-and-weather-panel-finals.css (original line 679) */
+body.home-view #page-home .hero-weather-card:hover,
+body.home-view #page-home .hero-weather-card:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* from 17-final-fixes-weather-sidebar-home-compact.css (original line 437) */
+.satisfaction-leaf-art {
+  display: none !important;
+}
+
+/* from 17-final-fixes-weather-sidebar-home-compact.css (original line 696) */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-mark svg .lg-leaf,
+  html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-mark svg .lg-pulse { stroke-width: initial; }
+
+/* from 17-final-fixes-weather-sidebar-home-compact.css (original line 698) */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-mark svg .lg-leaf { stroke: none !important; }
+
+/* from 17-final-fixes-weather-sidebar-home-compact.css (original line 699) */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-mark svg .lg-pulse { stroke: #254a36 !important; stroke-width: 3.2 !important; }
+
+/* from 17-final-fixes-weather-sidebar-home-compact.css (original line 700) */
+html body:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .shell > aside.sidebar .side-mark svg .lg-vein { stroke: #e8f0dc !important; }

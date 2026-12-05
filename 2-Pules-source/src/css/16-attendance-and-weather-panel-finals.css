@@ -1,0 +1,684 @@
+/* @file 16-attendance-and-weather-panel-finals.css
+   Contents:
+   - style block 33: verdant-restore-attendance-side-by-side
+   - style block 34: weather-floral-panel-final
+   - One floral weather panel: no separate decorative flower; the weather stays interactive.
+   - style block 35: weather-panel-bg-final
+   - style block 36: weather-temperature-visibility-final
+   - style block 37: weather-floral-panel-size-final
+   - Larger, uncropped floral weather image with the active weather integrated inside it.
+   - style block 38: weather-panel-full-header-final
+   - Weather image fills the header height with no surrounding gap.
+   - style block 39: weather-panel-wider-final
+   - Enlarge the weather image and pull it toward the header edge.
+   - style block 40: weather-panel-edge-final
+   - style block 41: weather-panel-blended-edges-final
+   - Blend the floral weather image into the header instead of showing a separate frame.
+   - ...
+*/
+/* ===== style block 33: verdant-restore-attendance-side-by-side ===== */
+
+/* Restore the original desktop two-column Attendance & Leaves layout.
+   Keep the chart and attendance summary beside one another on laptop/desktop. */
+
+@media (min-width: 1024px) {
+  html body.home-view #page-home #wfCard .wf-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) clamp(200px,16vw,250px) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+  html body.home-view #page-home #wfCard .wf-side {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 14px 12px !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+  html body.home-view #page-home #wfCard .wf-side .wf-legend {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  html body.home-view #page-home #wfCard .wf-side .wf-hint {
+    flex: 0 0 auto !important;
+    text-align: center !important;
+  }
+}
+/* Final desktop correction: keep the Attendance timeline and Leaves summary
+   in two columns. This selector matches the higher-specificity responsive
+   rule above so it reliably overrides the accidental single-column rule. */
+
+@media (min-width: 1024px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) clamp(200px,16vw,250px) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-side {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 14px 12px !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-side .wf-legend {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+}
+/* Ranim's Home corrections: close the three right-column cards by fixing the layout structure, not shrinking the cards. */
+
+@media (min-width:1024px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout {
+    display: grid !important;
+    grid-template-columns: var(--vd-left) minmax(0,1fr) !important;
+    column-gap: 16px !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+    align-content: start !important;
+  }
+  /* Keep the three cards in one natural vertical stack. The old display:contents
+       made the tall left sidebar stretch three separate grid rows and created
+       the large empty spaces Ranim pointed out. */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .main {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    row-gap: 8px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .sidebar-col {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    gap: 16px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .main > .project-overview-card,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .main > .action-card,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .main > #wfCard {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+    flex: 0 0 auto !important;
+  }
+  /* Keep People Behind the Progress spanning the full dashboard width. */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .main > #ppCard {
+    width: calc(100% + var(--vd-left) + 16px) !important;
+    max-width: none !important;
+    margin-left: calc(-1 * (var(--vd-left) + 16px)) !important;
+  }
+}
+@media (min-width:701px) and (max-width:1023px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .main {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    row-gap: 8px !important;
+  }
+}
+@media (max-width:700px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .main {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    row-gap: 8px !important;
+  }
+}
+/* Restore the sentence under Good Morning, and place the date/time directly below it. */
+
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner .hb-sub {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font: 500 13.5px/1.4 Inter,sans-serif !important;
+  color: #657768 !important;
+  max-width: 100% !important;
+  margin: 5px 0 5px !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner .hb-date {
+  display: inline-flex !important;
+  visibility: visible !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner .hb-date-ic {
+  width: 19px !important;
+  height: 19px !important;
+  background: transparent !important;
+  color: #58765d !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner .hb-date-ic svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner .hb-date strong {
+  font: 600 13px/1.3 Inter,sans-serif !important;
+  color: #405b49 !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner .hb-date small {
+  display: none !important;
+}
+@media(max-width:700px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner .hb-sub {
+    font-size: 11px !important;
+    margin: 4px 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner .hb-date strong {
+    font-size: 10.5px !important;
+  }
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+@media (min-width:701px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .sidebar-col > .card:has(#celebrationsList) {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    align-self: stretch !important;
+    overflow: visible !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .sidebar-col > .card:has(#celebrationsList) #celebrationsList {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 112px !important;
+    overflow-y: auto !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .sidebar-col > .card:has(#celebrationsList) #pulseSurveyBox {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .sidebar-col {
+    gap: 12px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .main > #ppCard {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    align-self: stretch !important;
+  }
+}
+@media (max-width:700px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .sidebar-col > .card:has(#celebrationsList) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout > .sidebar-col > .card:has(#celebrationsList) #celebrationsList {
+    max-height: 140px !important;
+    overflow-y: auto !important;
+  }
+}
+/* ===== style block 34: weather-floral-panel-final ===== */
+
+/* One floral weather panel: no separate decorative flower; the weather stays interactive. */
+
+body.home-view #page-home .hero-banner .hero-floral-art,
+body.home-view #page-home .hero-banner .hb-leaves {
+  display: none !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 10 !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-temp {
+  font: 700 29px/1.05 'Space Grotesk',Inter,sans-serif !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-state {
+  margin-top: 2px !important;
+  font: 700 11px Inter,sans-serif !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-feels,
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-div,
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-stats {
+  display: none !important;
+}
+@media(max-width:700px) {
+  body.home-view #page-home .hero-banner #heroWeatherCard {
+    top: 50% !important;
+    padding: 7px !important;
+  }
+}
+/* ===== style block 35: weather-panel-bg-final ===== */
+
+body.home-view #page-home .hero-banner #heroWeatherCard .weather-panel-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  display: block !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now {
+  position: relative !important;
+}
+/* ===== style block 36: weather-temperature-visibility-final ===== */
+
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now>div:not(.hb-wx-ic) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-temp {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-state {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* ===== style block 37: weather-floral-panel-size-final ===== */
+
+/* Larger, uncropped floral weather image with the active weather integrated inside it. */
+
+body.home-view #page-home .hero-banner #heroWeatherCard {
+  padding: 0 !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now {
+  padding: 7px 24px 8px !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-ic {
+  width: 70px !important;
+  height: 70px !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-temp {
+  font-size: 31px !important;
+  color: #3f684c !important;
+  text-shadow: 0 1px 1px rgba(255,255,255,.7);
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-state {
+  font-size: 12px !important;
+  color: #496b50 !important;
+}
+@media(max-width:700px) {
+  body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now {
+    padding: 4px 14px 5px !important;
+    border-radius: 12px !important;
+  }
+  body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-ic {
+    width: 43px !important;
+    height: 43px !important;
+  }
+  body.home-view #page-home .hero-banner #heroWeatherCard .hb-temp {
+    font-size: 21px !important;
+  }
+  body.home-view #page-home .hero-banner #heroWeatherCard .hb-state {
+    font-size: 8px !important;
+  }
+}
+/* ===== style block 38: weather-panel-full-header-final ===== */
+
+/* Weather image fills the header height with no surrounding gap. */
+
+body.home-view #page-home .hero-banner #heroWeatherCard {
+  top: 0 !important;
+  transform: none !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now {
+  border-radius: 18px !important;
+}
+@media(max-width:700px) {
+  body.home-view #page-home .hero-banner #heroWeatherCard {
+    border-radius: 0 14px 14px 0 !important;
+  }
+  body.home-view #page-home .hero-banner #heroWeatherCard .weather-panel-bg {
+    border-radius: 0 14px 14px 0 !important;
+  }
+}
+/* ===== style block 39: weather-panel-wider-final ===== */
+
+/* Enlarge the weather image and pull it toward the header edge. */
+
+body.home-view #page-home .hero-banner #heroWeatherCard {
+  width: 360px !important;
+  height: 100% !important;
+}
+@media(max-width:700px) {
+  body.home-view #page-home .hero-banner #heroWeatherCard {
+    width: 214px !important;
+    height: 100% !important;
+  }
+}
+/* ===== style block 40: weather-panel-edge-final ===== */
+
+@media(max-width:700px) {
+  body.home-view #page-home .hero-banner #heroWeatherCard {
+    right: -28px !important;
+  }
+}
+/* ===== style block 41: weather-panel-blended-edges-final ===== */
+
+/* Blend the floral weather image into the header instead of showing a separate frame. */
+
+body.home-view #page-home .hero-banner #heroWeatherCard {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .weather-panel-bg {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* ===== style block 42: weather-panel-beige-blend-final ===== */
+
+/* Match the floral weather panel to the warm beige header background. */
+
+body.home-view #page-home .hero-banner #heroWeatherCard {
+  position: absolute !important;
+  background: transparent !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: rgba(247,240,234,.46) !important;
+  mix-blend-mode: soft-light !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now {
+  z-index: 3 !important;
+}
+/* ===== style block 43: weather-image-edges-only-final ===== */
+
+/* Keep the photo natural; blend only its outer edges into the beige header. */
+
+body.home-view #page-home .hero-banner #heroWeatherCard::before {
+  display: none !important;
+}
+/* ===== style block 44: weather-header-exact-edge-color-final ===== */
+
+/* Transparent feathered edges reveal the exact live header color for every weather theme. */
+
+body.home-view #page-home .hero-banner #heroWeatherCard,
+body.home-view #page-home .hero-banner #heroWeatherCard .weather-panel-bg {
+  background-color: transparent !important;
+  mix-blend-mode: normal !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .weather-panel-bg {
+  -webkit-mask-composite: source-in !important;
+  mask-composite: intersect !important;
+}
+/* ===== style block 45: weather-image-original-color-final ===== */
+
+/* Preserve the original photo colors; only the outer edges fade into the header. */
+
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+/* ===== style block 46: weather-image-light-beige-final ===== */
+
+/* Lighten the photo slightly so it harmonizes with the warm beige header. */
+
+/* ===== style block 47: weather-final-natural-floral-bg ===== */
+
+/* ===== style block 48: focus-image-replacement-final ===== */
+
+/* User-provided floral image replaces the original drawn flower in Focus Mode. */
+
+body.home-view #page-home .focus-card .focus-floral-art {
+  position: absolute !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+body.home-view #page-home .focus-card>.card-eyebrow,
+body.home-view #page-home .focus-card>.focus-time,
+body.home-view #page-home .focus-card>.focus-ring-wrap,
+body.home-view #page-home .focus-card>.focus-start-btn,
+body.home-view #page-home .focus-card>.focus-break-link {
+  position: relative !important;
+  z-index: 2 !important;
+}
+/* ===== style block 49: focus-image-contained-final ===== */
+
+body.home-view #page-home .focus-card {
+  overflow: hidden !important;
+}
+/* ===== style block 50: home-sidebar-full-height-final ===== */
+
+/* Home: green sidebar spans the FULL page height (like the other pages);
+   the floral image is flush to the rail (full width, stuck to the bottom). */
+
+@media (min-width:701px) {
+  html body.home-view:not(#z1):not(#z2) .shell {
+    display: flex !important;
+    align-items: stretch !important;
+    height: auto !important;
+    min-height: 100vh !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .shell > aside.sidebar {
+    position: relative !important;
+    top: auto !important;
+    align-self: stretch !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+  /* remove the extra drawn green leaves at the bottom of the rail */
+  html body.home-view:not(#z1):not(#z2) .sidebar::after {
+    display: none !important;
+    content: none !important;
+  }
+  /* image: the FULL floral artwork (top ribbon + bottom flower) exactly like the other pages:
+       full width of the green rail, glued to the bottom */
+  html body.home-view:not(#z1):not(#z2) .sidebar .sidebar-botanical {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    opacity: .88 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar .sidebar-botanical img {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+  }
+}
+/* ===== style block 51: home-weather-focus-images-final ===== */
+
+/* Weather panel: transparent cut-out image, same colour as the beige header (no frame, no tint, no edge fade). */
+
+body.home-view #page-home .hero-banner #heroWeatherCard,
+body.home-view #page-home .hero-banner #heroWeatherCard .hb-wx-now {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard::before,
+body.home-view #page-home .hero-banner #heroWeatherCard::after {
+  display: none !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .weather-panel-bg {
+  object-fit: cover !important;
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background: transparent !important;
+}
+/* Focus Mode: image a little bigger, flower a notch higher. */
+
+body.home-view #page-home .focus-card .focus-floral-art {
+  left: -6px !important;
+  bottom: -4px !important;
+  width: 52% !important;
+  height: 114% !important;
+  object-fit: contain !important;
+  object-position: left bottom !important;
+  opacity: 1 !important;
+}
+@media(max-width:700px) {
+  body.home-view #page-home .focus-card .focus-floral-art {
+    left: -6px !important;
+    width: 50% !important;
+    height: 112% !important;
+  }
+}
+/* Weather: flush to the right edge so the flower shows, soft fade on its left edge */
+
+body.home-view #page-home .hero-banner #heroWeatherCard {
+  right: 0 !important;
+}
+body.home-view #page-home .hero-banner #heroWeatherCard .weather-panel-bg {
+  object-position: right bottom !important;
+  -webkit-mask-image: linear-gradient(to right,transparent 0,#000 16%) !important;
+  mask-image: linear-gradient(to right,transparent 0,#000 16%) !important;
+}
+/* Focus Mode: Start + Take a break sit in the free space to the right of the flower, centred under each other */
+
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-card .focus-start-btn,
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .focus-start-btn {
+  align-self: flex-end !important;
+  justify-self: end !important;
+  width: 44% !important;
+  min-width: 0 !important;
+  margin: 4px 0 0 auto !important;
+  padding: 6px 8px !important;
+}
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-card .focus-break-link,
+html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .focus-break-link {
+  align-self: flex-end !important;
+  justify-self: end !important;
+  width: 44% !important;
+  margin: 6px 0 0 auto !important;
+  text-align: center !important;
+}
+/* Project details: Edit button */
+
+.pd-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pd-edit-btn {
+  margin-left: 6px;
+}
+/* ===== style block 52: weather-flower-right-header-final ===== */
+
+/* Place the floral weather artwork at the far right of the greeting header.
+   Keep the widget transparent so the header's own background remains visible. */
+
+@media(max-width:800px) {
+  body.home-view #page-home .hero-weather-card {
+    right: 0 !important;
+    width: 138px !important;
+    grid-template-columns: minmax(0,1fr) 40px !important;
+    column-gap: 5px !important;
+    padding: 2px 0 2px 4px !important;
+  }
+  body.home-view #page-home .hero-weather-card .weather-flower {
+    width: 40px !important;
+    height: 54px !important;
+  }
+}
+/* ===== style block 53: projects-page-home-matching-3d-icons ===== */
+
+/* Match Projects page artwork to the same soft, dimensional 3D project icons used on Home.
+   Keep the existing sprite artwork and project-specific icon classes unchanged. */
+
+#page-projects .proj-thumb {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+#page-projects .proj-thumb .project-3d-icon {
+  display: block !important;
+  width: 112px !important;
+  height: 88px !important;
+  max-width: 82% !important;
+  border-radius: 15px !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-size: 300% 300% !important;
+  filter: drop-shadow(0 5px 5px rgba(91,65,80,.22))
+         drop-shadow(0 1px 1px rgba(255,255,255,.65)) !important;
+  transform: translateY(-2px) !important;
+  transition: transform .2s ease,filter .2s ease !important;
+}
+#page-projects .proj-card:hover .proj-thumb .project-3d-icon {
+  transform: translateY(-5px) scale(1.045) !important;
+  filter: drop-shadow(0 8px 7px rgba(91,65,80,.24))
+         drop-shadow(0 1px 1px rgba(255,255,255,.7)) !important;
+}
+@media(max-width:700px) {
+  #page-projects .proj-thumb {
+    height: 112px !important;
+  }
+  #page-projects .proj-thumb .project-3d-icon {
+    width: 96px !important;
+    height: 76px !important;
+  }
+}

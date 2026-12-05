@@ -1,0 +1,857 @@
+/* @file 14-quick-actions-and-laptop-fit.css
+   Contents:
+   - style block 24: quick-actions-labels-and-project-3d-icons
+   - Quick Actions: label first, matching 3D icon beneath it. Keep original tile size.
+   - style block 25: verdant-laptop-fit
+   - VERDANT — FINAL LAPTOP FIT  (loaded last; replaces the fixed-height layers)
+*/
+/* ===== style block 24: quick-actions-labels-and-project-3d-icons ===== */
+
+/* Quick Actions: label first, matching 3D icon beneath it. Keep original tile size. */
+
+#page-home .home-quick-actions .qa-btn {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 5px !important;
+}
+#page-home .home-quick-actions .qa-btn .qa-icon {
+  flex: 0 0 48px !important;
+  width: 54px !important;
+  height: 48px !important;
+}
+/* Project symbols: consistent raised, glossy icon treatment in Gallery and Projects views. */
+
+#page-home .project-overview-card .project-3d-icon,
+#page-home .project-overview-card .gallery-project-visual .project-3d-icon {
+  position: relative !important;
+  z-index: 1 !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 15px !important;
+  font-size: 30px !important;
+  line-height: 1 !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.96) 0%,rgba(250,228,236,.88) 48%,rgba(222,183,199,.82) 100%) !important;
+  border: 1px solid rgba(255,255,255,.98) !important;
+  box-shadow: 0 4px 0 rgba(190,143,161,.52),0 8px 13px rgba(112,72,91,.16),inset 0 2px 3px rgba(255,255,255,.98),inset 0 -3px 5px rgba(173,119,143,.12) !important;
+  filter: drop-shadow(0 2px 2px rgba(105,69,86,.14)) !important;
+  transform: translateY(-1px) !important;
+}
+#page-home .project-overview-card .proj-thumb {
+  position: relative !important;
+  isolation: isolate !important;
+}
+#page-home .project-overview-card .proj-thumb .project-3d-icon {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 29px !important;
+}
+#page-home .project-overview-card .proj-thumb .pf-prio {
+  position: absolute !important;
+  z-index: 2 !important;
+}
+#page-home .project-overview-card .gallery-project-visual {
+  display: grid !important;
+  place-items: center !important;
+}
+#page-home .project-overview-card .gallery-project-visual .project-3d-icon {
+  width: 46px !important;
+  height: 46px !important;
+  font-size: 28px !important;
+}
+#page-home .project-overview-card .project-3d-icon svg {
+  display: block !important;
+  width: 38px !important;
+  height: 38px !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 2px 1px rgba(83,55,68,.18)) !important;
+}
+#page-home .project-overview-card .proj-thumb .project-3d-icon svg {
+  width: 39px !important;
+  height: 39px !important;
+}
+#page-home .project-overview-card .gallery-project-visual .project-3d-icon svg {
+  width: 38px !important;
+  height: 38px !important;
+}
+/* Ranim's latest Home adjustments: Team Pulse must size to its own content,
+   not stretch down over the Upcoming Events card. Keep People Behind the Progress
+   visually connected to the Workforce Insights card above it. */
+
+/* ===== style block 25: verdant-laptop-fit ===== */
+
+/* ==========================================================================
+   VERDANT — FINAL LAPTOP FIT  (loaded last; replaces the fixed-height layers)
+   Visual layer only: no IDs, handlers or JS were changed.
+   Matches the reference: olive sidebar, blush cards, fluid grid.
+========================================================================== */
+
+body.home-view {
+  --vd-bg: #f7e8e1;
+  --vd-card-a: #fcf4ef;
+  --vd-card-b: #f8e9e2;
+  --vd-line: #ecd7ce;
+  --vd-ink: #3b3f30;
+  --vd-soft: #7d7768;
+  --vd-green: #5f6e45;
+  --vd-green-d: #4a5836;
+  --vd-pink: #e9b4a7;
+  --vd-pink-bg: #f5d9d2;
+  --vd-pink-ink: #b85d4f;
+  --vd-sb: clamp(150px,14vw,212px);
+  --vd-left: clamp(284px,26vw,380px);
+}
+body.home-view.dark-mode {
+  --vd-bg: #1d1a14;
+  --vd-card-a: #262219;
+  --vd-card-b: #2b261c;
+  --vd-line: #40392b;
+  --vd-ink: #f1ecdd;
+  --vd-soft: #b9b29a;
+  --vd-green: #9db479;
+  --vd-green-d: #b8cc97;
+  --vd-pink: #c98b7e;
+  --vd-pink-bg: #3c2a25;
+  --vd-pink-ink: #e6a89b;
+}
+@media(min-width:1024px) {
+  /* ---------- page + shell ---------- */
+  html body.home-view:not(#z1):not(#z2),
+  html body.home-view:not(#z1):not(#z2) .shell,
+  html body.home-view:not(#z1):not(#z2) .main-area {
+    background: linear-gradient(180deg,var(--vd-bg) 0%,#f3e1d9 100%) !important;
+    color: var(--vd-ink) !important;
+  }
+  body.home-view.dark-mode:not(#z1):not(#z2),
+  body.home-view.dark-mode:not(#z1):not(#z2) .shell,
+  body.home-view.dark-mode:not(#z1):not(#z2) .main-area {
+    background: var(--vd-bg) !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .shell {
+    display: flex !important;
+    align-items: flex-start !important;
+    min-height: 100vh !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .main-area {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow-x: clip !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .main-area>.app {
+    width: 100% !important;
+    max-width: 1720px !important;
+    margin: 0 auto !important;
+    padding: 18px clamp(18px,2.2vw,34px) 44px !important;
+    zoom: 1 !important;
+  }
+  /* ---------- sidebar ---------- */
+  html body.home-view:not(#z1):not(#z2) .sidebar {
+    width: var(--vd-sb) !important;
+    min-width: var(--vd-sb) !important;
+    flex: 0 0 var(--vd-sb) !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+    position: sticky !important;
+    top: 0 !important;
+    padding: 22px 12px 14px !important;
+    align-items: stretch !important;
+    background: linear-gradient(180deg,#687752 0%,#5a6945 55%,#4e5c3a 100%) !important;
+    border: 0 !important;
+    box-shadow: 6px 0 24px rgba(70,80,50,.16) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: none;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar::before {
+    content: "Pules\A HR Console" !important;
+    white-space: pre !important;
+    text-align: center !important;
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: none !important;
+    width: auto !important;
+    height: auto !important;
+    color: #fbf6ea !important;
+    font: 500 15px/1.25 Inter,sans-serif !important;
+    letter-spacing: .2px !important;
+    margin: 0 0 16px !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar::first-line {
+    font: 600 26px 'Playfair Display',serif;
+  }
+  html body.home-view:not(#z1):not(#z2) .side-mark {
+    width: 46px !important;
+    height: 46px !important;
+    margin: 0 auto 6px !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
+    border: 0 !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .side-nav {
+    gap: 21px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    flex: 1 0 auto !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar .nav-item {
+    width: 100% !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar .nav-item span {
+    display: block !important;
+    font: 600 12.5px/1.2 Inter,sans-serif !important;
+    color: #f1efe0 !important;
+    white-space: nowrap !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar .nav-item svg {
+    width: 19px !important;
+    height: 19px !important;
+    flex: 0 0 19px !important;
+    color: #f1efe0 !important;
+    stroke: #f1efe0 !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar .nav-item:hover {
+    background: rgba(255,255,255,.12) !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar .nav-item.active {
+    background: linear-gradient(110deg,#efbcb0,#e2a496) !important;
+    box-shadow: 0 5px 14px rgba(60,40,30,.22) !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .sidebar .nav-item.active span,
+  html body.home-view:not(#z1):not(#z2) .sidebar .nav-item.active svg {
+    color: #fff !important;
+    stroke: #fff !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .side-spacer {
+    min-height: 10px !important;
+    flex: 1 1 auto !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .side-foot {
+    width: 44px !important;
+    height: 44px !important;
+    margin: 10px auto 0 !important;
+    flex: none !important;
+    background: linear-gradient(145deg,#8a9a6e,#55643f) !important;
+    border: 2px solid rgba(255,255,255,.5) !important;
+    color: #fff !important;
+  }
+  /* ---------- topbar ---------- */
+  html body.home-view:not(#z1):not(#z2) .topbar {
+    margin-bottom: 14px !important;
+    flex-wrap: nowrap !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .topbar>div:first-child {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .top-right {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .header-icons {
+    gap: 8px !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .header-icons .icon-btn {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .admin-chip {
+    max-width: none !important;
+    gap: 9px !important;
+    padding: 6px 14px 6px 6px !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .admin-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    font-size: 12px !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .admin-name {
+    font-size: 13px !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .admin-role {
+    font-size: 11px !important;
+  }
+  html body.home-view:not(#z1):not(#z2) .topbar .today-chip {
+    display: none !important;
+  }
+  /* ---------- shared card look ---------- */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .card {
+    background: linear-gradient(160deg,var(--vd-card-a),var(--vd-card-b)) !important;
+    border: 1px solid var(--vd-line) !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 2px 6px rgba(120,80,60,.05),0 10px 26px rgba(120,80,60,.07) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .card-head {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .card-title {
+    font: 700 16px/1.25 Inter,sans-serif !important;
+    color: var(--vd-ink) !important;
+    letter-spacing: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .card-sub {
+    font: 500 12px/1.3 Inter,sans-serif !important;
+    color: var(--vd-soft) !important;
+    margin-top: 2px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .card-eyebrow {
+    font: 700 14px/1.2 Inter,sans-serif !important;
+    color: var(--vd-ink) !important;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  /* ---------- hero ---------- */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hero-banner {
+    min-height: clamp(150px,13vw,190px) !important;
+    height: auto !important;
+    padding: 24px 34px !important;
+    margin: 0 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    border-radius: 24px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-text {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-title {
+    font: 700 clamp(22px,2vw,30px)/1.15 'Space Grotesk',Inter,sans-serif !important;
+    color: var(--vd-ink) !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-sub {
+    font: 500 14px/1.4 Inter,sans-serif !important;
+    color: var(--vd-soft) !important;
+    max-width: none !important;
+    margin: 4px 0 12px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-date {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 16px !important;
+    border-radius: 16px !important;
+    background: rgba(255,253,249,.92) !important;
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-date strong {
+    font: 700 14px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-date small {
+    font: 500 12px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-wx {
+    margin: 0 clamp(0px,4vw,70px) 0 auto !important;
+    padding: 12px 22px !important;
+    background: rgba(255,253,249,.78) !important;
+    border-radius: 20px !important;
+    gap: 16px !important;
+    flex: 0 0 auto !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-div,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-stats {
+    display: none !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-temp {
+    font: 700 clamp(24px,2.2vw,32px) 'Space Grotesk',Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-state {
+    font: 600 15px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .hb-feels {
+    font: 500 12px Inter,sans-serif !important;
+  }
+  /* ---------- Focus / Progress / Satisfaction ---------- */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 16px !important;
+    margin: 0 0 16px !important;
+    width: 100% !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row>.card {
+    padding: 16px 20px !important;
+    position: relative !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-time {
+    font: 600 12px Inter,sans-serif !important;
+    margin: 0 0 6px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .focus-ring-wrap {
+    width: 104px !important;
+    height: 104px !important;
+    margin: 2px auto 8px !important;
+    transform: none !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .focus-ring-wrap svg {
+    width: 104px !important;
+    height: 104px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-ring-label #focusCountdown {
+    font: 700 22px 'Space Grotesk',Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .focus-ring-sub {
+    font: 500 11px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .focus-start-btn {
+    width: auto !important;
+    min-width: 112px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 6px 18px !important;
+    font: 700 13px Inter,sans-serif !important;
+    border-radius: 999px !important;
+    background: var(--vd-green) !important;
+    color: #fff !important;
+    border-color: var(--vd-green) !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .focus-break-link {
+    font: 600 12px Inter,sans-serif !important;
+    margin-top: 6px !important;
+    line-height: 1.2 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .today-progress-body,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-overview-body {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin-top: 10px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .today-progress-ring {
+    width: 112px !important;
+    height: 112px !important;
+    transform: none !important;
+    margin: 0 !important;
+    flex: none !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .today-progress-ring::before {
+    width: 82px !important;
+    height: 82px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .today-progress-ring span {
+    font: 700 22px 'Space Grotesk',Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .attendance-overview-ring {
+    width: 112px !important;
+    height: 112px !important;
+    flex: 0 0 112px !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .attendance-overview-ring svg {
+    width: 112px !important;
+    height: 112px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-overview-center strong {
+    font: 700 22px 'Space Grotesk',Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-overview-center span {
+    font: 500 11px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .today-progress-copy {
+    font-size: 12px !important;
+    gap: 6px !important;
+    text-align: left !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .today-progress-copy span,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .today-progress-copy strong,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .attendance-overview-stats>div,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .attendance-overview-stats strong {
+    font-size: 12px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row .attendance-overview-stats {
+    gap: 6px !important;
+  }
+  /* ---------- Quick actions ---------- */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions {
+    margin: 0 0 16px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .qa-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 12px !important;
+    margin: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .qa-btn {
+    height: auto !important;
+    padding: 10px 8px !important;
+    gap: 6px !important;
+    border-radius: 16px !important;
+    font: 600 13px/1.2 Inter,sans-serif !important;
+    color: var(--vd-ink) !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions .qa-btn .qa-icon {
+    display: grid !important;
+    place-items: center !important;
+  }
+  /* ---------- main grid ---------- */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout {
+    display: grid !important;
+    grid-template-columns: var(--vd-left) minmax(0,1fr) !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .main {
+    display: contents !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    grid-column: 1 !important;
+    grid-row: 1 / span 3 !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .project-overview-card {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .action-card {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout #wfCard {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout #ppCard {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .card:has(#empStrip) {
+    display: none !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col>.card:has(#evList) {
+    order: 1 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col>.card:has(#rosterDate) {
+    order: 2 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col>.card:has(#celebrationsList) {
+    order: 3 !important;
+  }
+  /* left column lists: show everything, scroll if long */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #evList,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col>.card:has(#evList) #evList {
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #rosterList,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col>.card:has(#rosterDate) #rosterList {
+    max-height: 260px !important;
+    overflow-y: auto !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #rosterList .roster-row:nth-child(n+6) {
+    display: flex !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #celebrationsList,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col>.card:has(#celebrationsList) #celebrationsList {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #actionList,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .card:has(#actionList) #actionList {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #actionList .ac-item:nth-child(n+4) {
+    display: flex !important;
+  }
+  /* type sizes inside the cards (previous layers forced 6–9px) */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ev-t-when {
+    font: 700 11px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ev-t-title {
+    font: 600 13.5px/1.25 Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ev-t-sub {
+    font: 500 12px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ev-t-item {
+    min-height: 0 !important;
+    padding-top: 2px !important;
+    padding-bottom: 12px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .roster-search {
+    height: 36px !important;
+    padding: 8px 12px !important;
+    font: 500 13px Inter,sans-serif !important;
+    margin: 2px 0 10px !important;
+    border-radius: 12px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .roster-chip {
+    font: 700 12px Inter,sans-serif !important;
+    padding: 5px 11px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .roster-row {
+    min-height: 38px !important;
+    padding: 6px 8px !important;
+    gap: 10px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .roster-name {
+    font: 600 13.5px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .roster-avatar {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 11px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .mood-label {
+    font: 700 14px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .mood-sub {
+    font: 500 12px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .mood-emoji {
+    font-size: 32px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .celeb-row {
+    font: 600 13px Inter,sans-serif !important;
+    min-height: 34px !important;
+    padding: 6px 4px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .celeb-row .sub {
+    font-size: 11px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .celeb-row .ic {
+    font-size: 15px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ac-item {
+    padding: 10px 12px !important;
+    margin-bottom: 8px !important;
+    min-height: 0 !important;
+    gap: 10px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ac-title {
+    font: 600 13.5px/1.25 Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ac-sub {
+    font: 500 12px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ac-badge {
+    font: 700 11px Inter,sans-serif !important;
+    padding: 4px 10px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ac-btn {
+    font: 700 12px Inter,sans-serif !important;
+    padding: 6px 12px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ac-icon {
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
+    font-size: 15px !important;
+  }
+  /* project overview: fluid tiles instead of a 226px box */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-gallery-grid,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .proj-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: auto !important;
+    gap: 12px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin-top: 6px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card.is-projects .project-gallery-grid {
+    display: none !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card:not(.is-projects) .proj-grid {
+    display: none !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .proj-card {
+    height: auto !important;
+    min-height: 150px !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .proj-thumb {
+    height: 78px !important;
+    margin: -12px -12px 10px !important;
+    font-size: 30px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .proj-name {
+    font: 700 14px/1.25 Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .proj-client,
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .proj-foot {
+    font: 500 11.5px Inter,sans-serif !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .proj-status {
+    font: 700 10.5px Inter,sans-serif !important;
+    padding: 3px 8px !important;
+    margin-top: 4px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .project-overview-card .proj-bar-track {
+    height: 5px !important;
+    margin: 8px 0 6px !important;
+  }
+  /* workforce insights: chart + donut side by side */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-grid {
+    display: grid !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-side {
+    min-width: 0 !important;
+  }
+  /* people behind the progress: full width */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #ppCard {
+    padding: 16px 20px !important;
+  }
+}
+@media(min-width:1024px) {
+  /* left-column cards: undo the old "stretch to bottom" flex that collapsed the lists */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col>.card:has(#rosterDate),
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .layout .sidebar-col>.card:has(#celebrationsList) {
+    display: block !important;
+    flex: none !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .roster-list-wrap {
+    display: block !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 6px 36px 6px 6px !important;
+    border-radius: 14px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .roster-list {
+    display: flex !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 260px !important;
+    overflow-y: auto !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #celebrationsList {
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #pulseSurveyBox {
+    margin-top: 12px !important;
+  }
+  /* quick actions + top cards a little tighter */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .qa-btn {
+    min-height: 84px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions .qa-btn .qa-icon {
+    width: 48px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .home-quick-actions .qa-btn .qa-3d-svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .attendance-focus-row>.card {
+    min-height: 184px !important;
+  }
+  /* action center rows: soft blush instead of khaki */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) .ac-item {
+    background: rgba(255,251,247,.8) !important;
+    border: 1px solid var(--vd-line) !important;
+    border-radius: 14px !important;
+  }
+  /* attendance chart: scale down instead of scrolling sideways; side stats go in a row below */
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #attFlowScroll svg {
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-grid {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-side {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px 36px !important;
+    flex-wrap: wrap !important;
+    padding: 14px 16px !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-side .wf-legend {
+    width: auto !important;
+    min-width: 190px !important;
+    margin: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-side .wf-hint {
+    flex: 0 0 100% !important;
+    text-align: center !important;
+    margin: 0 !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-side .wf-donut-btn {
+    flex: 0 0 auto !important;
+  }
+}
+@media(min-width:1760px) {
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-grid {
+    grid-template-columns: minmax(0,1fr) 250px !important;
+  }
+  html body.home-view #page-home:not(#z1):not(#z2):not(#z3) #wfCard .wf-side {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+}
