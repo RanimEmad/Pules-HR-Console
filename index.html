@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pules</title>
+<link rel="icon" type="image/png" href="assets/559a37ff4d.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<div class="desk" role="main">
+  <div class="scene" role="group" aria-label="Pules HR Console. People. Progress. Together.">
+    <h1 class="sr">Welcome back! Sign in to your Pules workspace</h1>
+    <div class="gap g1"></div>
+    <div class="gap g2"></div>
+    <img class="pl" alt="" src="assets/694ebef609.webp">
+    <img class="pm" alt="" src="assets/2df340ac9b.webp">
+    <div class="R">
+      <img class="pr" alt="" src="assets/27ab4c6581.webp">
+      <form id="dForm" novalidate>
+        <div class="field-ring" id="dEmailRing"></div>
+        <input id="dEmail" type="email" name="email" placeholder="Work email" autocomplete="username" aria-label="Work email">
+        <div class="field-ring" id="dPassRing"></div>
+        <input id="dPass" type="password" name="password" placeholder="Password" maxlength="10" autocomplete="current-password" aria-label="Password">
+        <button class="eye" id="dEye" type="button" aria-label="Show password">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/><path id="dSlash" d="M4 4l16 16"/></svg>
+        </button>
+        <div class="err" id="dErr" role="alert" aria-live="polite"></div>
+        <label class="keep" id="dKeepL">
+          <input type="checkbox" id="dKeep" checked>
+          <span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="sr">Keep me signed in</span>
+        </label>
+        <a class="hot" id="dForgot" href="#" aria-label="Forgot password?" onclick="return false"></a>
+        <button class="hot pill" id="dSubmit" type="submit" aria-label="Sign in to Pules"></button>
+        <button class="hot pill ms" id="dMs" type="button" aria-label="Continue with Microsoft"></button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>
