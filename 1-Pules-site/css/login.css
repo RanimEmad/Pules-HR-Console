@@ -1,0 +1,75 @@
+/* Pules sign-in page styles */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #f1e9dd; }
+.desk {
+  --bgm: url(../assets/8214ede031.jpg);
+  --s: min(calc(100vh / 1024 * 1.1), calc(100vw / 1536)); --s: min(calc(100dvh / 1024 * 1.1), calc(100vw / 1536));
+  position: fixed; inset: 0; display: flex; overflow: hidden; background: #f1e9dd;
+  font-family: "Nunito Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+/* laptop: whole design fills the screen, no scrolling */
+.scene { --u: var(--s); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 100%; height: calc(1024 * var(--s)); container-type: inline-size; }
+.scene .gap { position: absolute; top: 0; height: 100%; background: url(../assets/b41062f815.png) 0 0 / 100% 100% no-repeat; }
+.scene .g1 { left: calc(323 * var(--s)); right: calc(50% + 66 * var(--s)); }
+.scene .g2 { left: calc(50% + 60 * var(--s)); right: calc(656 * var(--s)); }
+.scene .pm { position: absolute; top: 0; height: 100%; left: calc(50% - 433 * var(--s)); width: calc(533 * var(--s)); display: block; }
+.scene .pl { position: absolute; left: 0; top: 0; height: 100%; width: calc(672 * var(--s)); display: block; }
+.scene .R { position: absolute; right: 0; top: 0; height: 100%; width: calc(676 * var(--s)); }
+.scene .R .pr { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+form { position: absolute; inset: 0; pointer-events: none; }
+form > * { position: absolute; pointer-events: auto; }
+input[type=email], input[type=password], input[type=text] {
+  border: 0; outline: 0; background: transparent; padding: 0; margin: 0;
+  font: 500 calc(20 * var(--u)) "Nunito Sans", "Segoe UI", system-ui, Arial, sans-serif; color: #3d3a35;
+}
+input::placeholder { color: #6f6c66; font-weight: 400; opacity: 1; }
+.field-ring { border-radius: calc(34 * var(--u)); transition: box-shadow .15s; pointer-events: none !important; }
+.field-ring.focus { box-shadow: 0 0 0 calc(3 * var(--u)) rgba(79, 100, 69, .35); }
+.field-ring.invalid { box-shadow: 0 0 0 calc(3 * var(--u)) rgba(196, 122, 115, .75); }
+.eye { border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; border-radius: calc(9 * var(--u)); }
+.eye svg { width: calc(26 * var(--u)); height: calc(26 * var(--u)); stroke: #3d3a35; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.keep { display: block; cursor: pointer; border-radius: calc(8 * var(--u)); }
+.keep input { position: absolute; opacity: 0; width: 0; height: 0; }
+.keep .box { position: absolute; left: 0; top: 50%; width: calc(27 * var(--u)); height: calc(27 * var(--u)); transform: translateY(-50%); border-radius: calc(5 * var(--u)); background: #2f5a3a; display: grid; place-items: center; transition: background .12s; }
+.keep .box svg { width: calc(19 * var(--u)); height: calc(19 * var(--u)); stroke: #fff; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.keep input:not(:checked) + .box { background: #fbf7f1; box-shadow: inset 0 0 0 calc(2 * var(--u)) #b9b3a6; }
+.keep input:not(:checked) + .box svg { display: none; }
+.keep input:focus-visible + .box, a.hot:focus-visible, button.hot:focus-visible, .eye:focus-visible { outline: calc(3 * var(--u)) solid #b89b55; outline-offset: calc(3 * var(--u)); }
+.hot { display: block; background: transparent; border: 0; padding: 0; cursor: pointer; text-decoration: none; transition: background .15s; }
+.hot.pill { border-radius: calc(34 * var(--u)); }
+button.hot.pill:hover { background: rgba(255, 255, 255, .08); }
+.hot.ms:hover { background: rgba(60, 80, 50, .05); }
+a.hot:hover { background: rgba(60, 80, 50, .07); }
+.err { font: 600 calc(16 * var(--u)) "Nunito Sans", "Segoe UI", system-ui, Arial, sans-serif; color: #b0524a; display: flex; align-items: center; justify-content: center; }
+  #dEmailRing{left:8.876%;top:34.570%;width:68.787%;height:6.250%;}
+  #dEmail{left:20.562%;top:35.352%;width:54.882%;height:4.688%;}
+  #dPassRing{left:8.876%;top:42.676%;width:68.787%;height:6.250%;}
+  #dPass{left:20.562%;top:43.457%;width:48.225%;height:4.688%;}
+  #dEye{left:69.231%;top:43.457%;width:6.509%;height:4.688%;}
+  #dErr{left:8.876%;top:49.121%;width:68.787%;height:1.953%;}
+  #dKeepL{left:9.172%;top:50.684%;width:27.811%;height:3.418%;}
+  #dForgot{left:56.213%;top:50.879%;width:21.893%;height:3.027%;}
+  #dSubmit{left:8.876%;top:55.762%;width:68.787%;height:6.250%;}
+  #dMs{left:8.876%;top:67.383%;width:68.787%;height:6.152%;}
+
+/* phone / small window (< 900px): just the sign-in card from the same design */
+@media (max-width: 899px) {
+  .scene {
+    --u: calc(100cqw / 600); position: relative; left: auto; top: auto; transform: none; margin: auto; width: min(100%, calc(100vh * 600 / 945)); width: min(100%, calc(100dvh * 600 / 945));
+    height: auto; aspect-ratio: 600 / 945;
+    background: var(--bgm) 90.812% 50.633% / 256.000% 108.360% no-repeat;
+  }
+  .scene .gap, .scene .pl, .scene .pm, .scene .R .pr { display: none; }
+  .scene .R { inset: 0; width: auto; height: auto; }
+    #dEmailRing{left:11.667%;top:33.228%;width:77.500%;height:6.772%;}
+    #dEmail{left:24.833%;top:34.074%;width:61.833%;height:5.079%;}
+    #dPassRing{left:11.667%;top:42.011%;width:77.500%;height:6.772%;}
+    #dPass{left:24.833%;top:42.857%;width:54.333%;height:5.079%;}
+    #dEye{left:79.667%;top:42.857%;width:7.333%;height:5.079%;}
+    #dErr{left:11.667%;top:48.995%;width:77.500%;height:2.116%;}
+    #dKeepL{left:12.000%;top:50.688%;width:31.333%;height:3.704%;}
+    #dForgot{left:65.000%;top:50.899%;width:24.667%;height:3.280%;}
+    #dSubmit{left:11.667%;top:56.190%;width:77.500%;height:6.772%;}
+    #dMs{left:11.667%;top:68.783%;width:77.500%;height:6.667%;}
+}
